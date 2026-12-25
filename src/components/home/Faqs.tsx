@@ -17,14 +17,14 @@ export default function Faqs() {
   const SIDE_FABRIC = useHomeFabrics().pick('gold-pearl-net', undefined, 1);
 
   return (
-    <section className="relative bg-[#F4EFE6] py-20 sm:py-28">
+    <section className="relative bg-[#FAF6EE] py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
         <div className="lg:col-span-4 lg:sticky lg:top-28 self-start">
           <Eyebrow>FAQs</Eyebrow>
           <SplitWords
             text="Questions, answered."
             accent={['answered.']}
-            accentClassName="italic font-serif text-[#713B43]"
+            accentClassName="italic font-serif text-[#520e1b]"
             className="font-editorial text-4xl sm:text-5xl leading-[1.1] text-[#30241F]"
           />
           <Reveal delay={200}>
@@ -33,7 +33,7 @@ export default function Faqs() {
             </p>
           </Reveal>
           <Reveal delay={300} variant="unfurl" className="hidden lg:block mt-8">
-            <div className="aspect-[4/3] overflow-hidden fabric-sheen" data-sheen="auto">
+            <div className="aspect-[4/3] rounded-t-[140px] rounded-b-2xl border border-[#AD8A53]/30 overflow-hidden fabric-sheen shadow-md" data-sheen="auto">
               <img src={SIDE_FABRIC.src} alt={SIDE_FABRIC.name} className="w-full h-full object-cover" />
             </div>
           </Reveal>
@@ -41,7 +41,7 @@ export default function Faqs() {
             <a
               href={generateWhatsAppUrl({
                 sourcePage: 'Home FAQ',
-                customNote: 'Hello Khodal Fashion, I have a question about your fabrics.',
+                customNote: 'Hello Reewaj Fabrics, I have a question about your fabrics.',
               })}
               target="_blank"
               rel="noopener noreferrer"
@@ -59,24 +59,24 @@ export default function Faqs() {
         </div>
 
         <div className="lg:col-span-8">
-          <ul className="border-t border-[#AD8A53]/30">
+          <ul className="space-y-3">
             {FAQS.map((faq, i) => {
               const isOpen = open === faq.id;
               return (
-                <Reveal as="li" key={faq.id} delay={i * 70} className="border-b border-[#AD8A53]/30">
+                <Reveal as="li" key={faq.id} delay={i * 70} className="rounded-2xl bg-[#F3ECE1]/75 border border-[#AD8A53]/25 px-5 sm:px-6 transition-colors hover:border-[#AD8A53]/50">
                   <button
                     type="button"
                     onClick={() => setOpen(isOpen ? null : faq.id)}
                     aria-expanded={isOpen}
                     aria-controls={`${faq.id}-panel`}
-                    className="group w-full flex items-start gap-4 sm:gap-6 py-5 sm:py-6 text-left"
+                    className="group w-full flex items-start gap-4 sm:gap-6 py-5 text-left"
                   >
                     <span className="font-editorial text-sm text-[#AD8A53] pt-1 w-6 shrink-0">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <span
                       className={`flex-1 font-serif text-lg sm:text-xl leading-snug transition-colors ${
-                        isOpen ? 'text-[#713B43]' : 'text-[#30241F] group-hover:text-[#713B43]'
+                        isOpen ? 'text-[#520e1b]' : 'text-[#30241F] group-hover:text-[#520e1b]'
                       }`}
                     >
                       {faq.question}
@@ -84,8 +84,8 @@ export default function Faqs() {
                     <span
                       className={`shrink-0 w-9 h-9 rounded-full border flex items-center justify-center transition-all duration-500 ${
                         isOpen
-                          ? 'bg-[#30241F] border-[#30241F] text-[#C8A974] rotate-45'
-                          : 'border-[#AD8A53]/50 text-[#AD8A53] group-hover:border-[#AD8A53]'
+                          ? 'bg-[#520e1b] border-[#520e1b] text-[#FAF8F3] rotate-45'
+                          : 'border-[#AD8A53]/50 bg-[#FAF6EE] text-[#AD8A53] group-hover:border-[#520e1b] group-hover:text-[#520e1b]'
                       }`}
                     >
                       <Plus className="w-4 h-4" />

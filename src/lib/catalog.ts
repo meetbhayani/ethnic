@@ -9,7 +9,7 @@ import { DEFAULT_HIDDEN_CATEGORIES, FabricRow, rowToFabric } from '@/lib/fabrics
 export const CATALOG_TAG = 'catalog';
 const REVALIDATE_SECONDS = 300;
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://khodalfashion.com').replace(/\/+$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://reewajfabrics.com').replace(/\/+$/, '');
 
 function publicClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/\/(rest\/v1\/?)?$/, '').replace(/\/+$/, '');

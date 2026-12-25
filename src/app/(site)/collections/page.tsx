@@ -297,7 +297,7 @@ export default function CollectionsPage() {
     <Suspense
       fallback={
         <div className="py-24 text-center font-serif text-lg text-[#AD8A53]">
-          Loading Khodal Fashion Archival Collections...
+          Loading Reewaj Fabrics Archival Collections...
         </div>
       }
     >

@@ -31,11 +31,11 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const sidebar = (
     <div className="flex h-full flex-col bg-[#1f1a17] text-stone-300">
       <div className="flex h-16 items-center gap-3 border-b border-white/10 px-5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#AD8A53] font-editorial text-sm font-semibold text-white">
-          K
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#520e1b] border border-[#AD8A53]/40 p-1.5">
+          <img src="/logo-emblem.svg" alt="Reewaj Fabrics" className="h-full w-full object-contain" />
         </div>
         <div className="leading-tight">
-          <p className="text-sm font-semibold text-white">Khodal Fashion</p>
+          <p className="text-sm font-semibold text-white">Reewaj Fabrics</p>
           <p className="text-[11px] text-stone-400">Admin panel</p>
         </div>
       </div>

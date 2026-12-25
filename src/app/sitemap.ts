@@ -7,14 +7,12 @@ const STATIC_PAGES: { path: string; priority: number; changeFrequency: MetadataR
   { path: '', priority: 1, changeFrequency: 'weekly' },
   { path: '/collections', priority: 0.9, changeFrequency: 'daily' },
   { path: '/wholesale-b2b', priority: 0.8, changeFrequency: 'monthly' },
-  { path: '/job-work', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/craftsmanship', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.7, changeFrequency: 'yearly' },
   { path: '/about', priority: 0.5, changeFrequency: 'yearly' },
   { path: '/process-quality', priority: 0.5, changeFrequency: 'yearly' },
   { path: '/faq', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/gallery', priority: 0.5, changeFrequency: 'monthly' },
-  { path: '/ai-tryon', priority: 0.4, changeFrequency: 'monthly' },
   { path: '/policies', priority: 0.2, changeFrequency: 'yearly' },
 ];
 

@@ -72,7 +72,7 @@ export default function AdminsPage() {
 
   const copyDetails = async () => {
     if (!created) return;
-    const text = `Khodal Fashion admin\n${window.location.origin}/admin\nEmail: ${created.email}\nTemporary password: ${created.password}\nPlease change it in Settings after signing in.`;
+    const text = `Reewaj Fabrics admin\n${window.location.origin}/admin\nEmail: ${created.email}\nTemporary password: ${created.password}\nPlease change it in Settings after signing in.`;
     try {
       await navigator.clipboard.writeText(text);
       toast('success', 'Login details copied.');

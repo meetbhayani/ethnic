@@ -41,7 +41,7 @@ async function sendAlertEmail(row: Record<string, string | null>) {
     method: 'POST',
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: process.env.ENQUIRY_FROM_EMAIL || 'Khodal Fashion Website <onboarding@resend.dev>',
+      from: process.env.ENQUIRY_FROM_EMAIL || 'Reewaj Fabrics Website <onboarding@resend.dev>',
       to: [to],
       subject: `New enquiry: ${row.business_name} (${row.enquiry_type})`,
       html: `<h2>New website enquiry</h2><table>${lines}</table>`,

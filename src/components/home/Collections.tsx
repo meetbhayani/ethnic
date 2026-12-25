@@ -90,7 +90,7 @@ export default function Collections() {
   };
 
   return (
-    <section className="relative bg-[#F4EFE6] py-20 sm:py-28 overflow-hidden">
+    <section className="relative bg-[#F3ECE1] py-20 sm:py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
           <div className="max-w-2xl">
@@ -98,7 +98,7 @@ export default function Collections() {
             <SplitWords
               text="Fabrics for Distinctive Creations."
               accent={['Distinctive']}
-              accentClassName="italic font-serif text-[#713B43]"
+              accentClassName="italic font-serif text-[#520e1b]"
               className="font-editorial text-4xl sm:text-5xl leading-[1.1] text-[#30241F]"
             />
             <Reveal delay={200}>
@@ -113,7 +113,7 @@ export default function Collections() {
               type="button"
               aria-label="Previous collections"
               onClick={() => scrollBy(-1)}
-              className="w-12 h-12 rounded-full border border-[#AD8A53]/50 flex items-center justify-center text-[#30241F] hover:bg-[#30241F] hover:text-[#FAF8F3] transition-colors"
+              className="w-12 h-12 rounded-full border border-[#AD8A53]/50 bg-[#FAF6EE]/70 flex items-center justify-center text-[#520e1b] hover:bg-[#520e1b] hover:border-[#520e1b] hover:text-[#FAF8F3] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -121,7 +121,7 @@ export default function Collections() {
               type="button"
               aria-label="Next collections"
               onClick={() => scrollBy(1)}
-              className="w-12 h-12 rounded-full border border-[#AD8A53]/50 flex items-center justify-center text-[#30241F] hover:bg-[#30241F] hover:text-[#FAF8F3] transition-colors"
+              className="w-12 h-12 rounded-full border border-[#AD8A53]/50 bg-[#FAF6EE]/70 flex items-center justify-center text-[#520e1b] hover:bg-[#520e1b] hover:border-[#520e1b] hover:text-[#FAF8F3] transition-colors"
             >
               <ArrowRight className="w-4 h-4" />
             </button>
@@ -157,7 +157,7 @@ export default function Collections() {
                 <Link
                   href={`/collections?category=${c.category}`}
                   draggable={false}
-                  className="group block relative aspect-[3/4] overflow-hidden bg-[#30241F] fabric-sheen"
+                  className="group block relative aspect-[3/4] rounded-t-[999px] rounded-b-2xl border border-[#AD8A53]/40 shadow-lg overflow-hidden bg-[#30241F] fabric-sheen"
                 >
                   <img
                     src={c.fabric.src}
@@ -167,10 +167,10 @@ export default function Collections() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1C1714]/90 via-[#1C1714]/10 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
 
-                  <span className="absolute top-4 left-4 font-editorial text-[#FAF8F3]/80 text-sm">
+                  <span className="absolute top-10 left-6 font-editorial text-[#FAF8F3]/85 text-sm">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#FAF8F3]/10 backdrop-blur border border-[#FAF8F3]/30 flex items-center justify-center text-[#FAF8F3] transition-all duration-500 group-hover:bg-[#C8A974] group-hover:text-[#1C1714] group-hover:rotate-45">
+                  <span className="absolute top-8 right-6 w-10 h-10 rounded-full bg-[#FAF8F3]/15 backdrop-blur border border-[#FAF8F3]/35 flex items-center justify-center text-[#FAF8F3] transition-all duration-500 group-hover:bg-[#C8A974] group-hover:text-[#1C1714] group-hover:rotate-45">
                     <ArrowUpRight className="w-4 h-4" />
                   </span>
 
@@ -196,7 +196,7 @@ export default function Collections() {
           <Link
             href="/collections"
             draggable={false}
-            className="group w-full aspect-[3/4] border border-[#AD8A53]/40 flex flex-col items-center justify-center gap-4 text-center hover:bg-[#30241F] transition-colors duration-500"
+            className="group w-full aspect-[3/4] rounded-t-[999px] rounded-b-2xl border border-[#AD8A53]/40 bg-[#FAF6EE]/60 flex flex-col items-center justify-center gap-4 text-center hover:bg-[#520e1b] transition-colors duration-500"
           >
             <span className="w-16 h-16 rounded-full border border-[#AD8A53] flex items-center justify-center text-[#AD8A53] group-hover:bg-[#C8A974] group-hover:text-[#1C1714] transition-colors">
               <ArrowRight className="w-5 h-5" />
@@ -214,7 +214,7 @@ export default function Collections() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
         <div className="h-px bg-[#AD8A53]/25 relative">
           <div
-            className="absolute left-0 top-[-1px] h-[3px] bg-[#713B43] transition-[width] duration-200"
+            className="absolute left-0 top-[-1px] h-[3px] bg-[#520e1b] transition-[width] duration-200"
             style={{ width: `${Math.max(12, progress * 100)}%` }}
           />
         </div>

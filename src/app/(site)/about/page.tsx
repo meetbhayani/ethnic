@@ -16,14 +16,14 @@ export default function AboutPage() {
       {/* Editorial Header */}
       <div className="border-b border-[#AD8A53]/25 pb-8 mb-12">
         <span className="text-[12px] uppercase tracking-ultra text-[#AD8A53] font-semibold block mb-2">
-          The House of Khodal Fashion
+          The House of Reewaj Fabrics
         </span>
         <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl text-[#30241F] mb-6 leading-tight">
           Surat&apos;s Dedicated Atelier for <br />
           <span className="italic font-serif text-[#713B43]">Royal Men&apos;s Ethnic Textiles</span>
         </h1>
         <p className="text-xs sm:text-sm md:text-base text-[#30241F]/80 font-sans max-w-3xl leading-relaxed">
-          Rooted in Surat, Gujarat—the undisputed textile capital of India—Khodal Fashion was established with a focused purpose: to provide unstitched embroidered fabrics of sovereign royal stature to menswear couturiers, Sherwani manufacturers, and luxury ethnic retailers.
+          Rooted in Surat, Gujarat—the undisputed textile capital of India—Reewaj Fabrics was established with a focused purpose: to provide unstitched embroidered fabrics of sovereign royal stature to menswear couturiers, Sherwani manufacturers, and luxury ethnic retailers.
         </p>
       </div>
 
@@ -52,7 +52,7 @@ export default function AboutPage() {
           <div className="relative aspect-[4/3] bg-[#F4EFE6] border border-[#AD8A53]/30 overflow-hidden shadow-xl">
             <img
               src={storyImage}
-              alt="Artisan checking embroidery at Khodal Fashion Surat"
+              alt="Artisan checking embroidery at Reewaj Fabrics Surat"
               className="w-full h-full object-cover"
             />
             <div className="absolute bottom-3 left-3 right-3 bg-[#252321]/80 backdrop-blur-sm text-[#FAF8F3] p-2.5 text-[12px] uppercase tracking-wider">

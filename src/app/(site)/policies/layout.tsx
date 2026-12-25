@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: "Policies",
-  description: "Privacy, terms, AI upload policy, enquiry & order, shipping and returns policies for Khodal Fashion buyers.",
+  description: "Privacy, terms, enquiry & order, shipping and returns policies for Reewaj Fabrics buyers.",
   alternates: { canonical: '/policies' },
 };
 

@@ -7,7 +7,6 @@ import {
   Menu,
   X,
   ArrowUpRight,
-  Sparkles,
   ChevronDown,
   Search,
 } from 'lucide-react';
@@ -70,13 +69,12 @@ export default function Navbar() {
   ].filter((c) => isCategoryShown(c.href.split('category=')[1])); // hide categories switched off in Admin → Products
 
   const serviceLinks = [
-    { label: 'Custom Job-Work Bay', href: '/job-work', desc: 'CAD digitizing & custom multi-needle embroidery' },
     { label: 'Wholesale B2B Portal', href: '/wholesale-b2b', desc: 'Direct mill pricing & tier volume rates' },
     { label: 'Atelier Swatch Kit', href: '/wholesale-b2b#swatch-kit', desc: 'Physical cutting books dispatched across India' },
   ];
 
   const atelierLinks = [
-    { label: 'About Khodal Fashion', href: '/about', desc: 'Surat textile heritage & craft values' },
+    { label: 'About Reewaj Fabrics', href: '/about', desc: 'Surat textile heritage & craft values' },
     { label: 'Our Process & Quality', href: '/process-quality', desc: '6-step buyer journey & inspection' },
     { label: 'Photographic Gallery', href: '/gallery', desc: 'Macro stitches, workshop & styled looks' },
     { label: 'Commercial Buyer FAQ', href: '/faq', desc: 'MOQ, pricing, samples & logistics' },
@@ -95,12 +93,12 @@ export default function Navbar() {
   return (
     <header ref={headerRef} className="sticky top-0 z-40 w-full max-w-full overflow-x-clip bg-[#FAF8F3] transition-all duration-300">
       {/* Top Editorial Bar */}
-      <div className="bg-[#252321] text-[#C9BBA7] text-[12px] tracking-[0.18em] uppercase py-2 px-4 sm:px-6 lg:px-8 border-b border-[#30241F]">
+      <div className="bg-[#520e1b] text-[#F1EAD8] text-[12px] tracking-[0.18em] uppercase py-2 px-4 sm:px-6 lg:px-8 border-b border-[#3D0A14]">
         <div className="max-w-[1600px] mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap">
             <span className="w-1.5 h-1.5 rounded-full bg-[#AD8A53] shrink-0" />
             <span className="font-sans font-medium text-[#FAF8F3]/90 text-[11px] sm:text-[12px] truncate">
-              Surat Textile House • Men&apos;s Ethnic Embroidered Fabrics & Job-Work
+              Surat Textile House • Men&apos;s Ethnic Embroidered Fabrics
             </span>
           </div>
           <div className="hidden md:flex items-center space-x-5 text-[#FAF8F3] shrink-0 text-[12px]">
@@ -131,14 +129,13 @@ export default function Navbar() {
           <div className="flex items-center justify-between gap-3 sm:gap-4 xl:gap-10 2xl:gap-14">
             
             {/* 1. Brand Logo */}
-            <div className="shrink-0 flex flex-col justify-center">
-              <Link href="/" className="group inline-block">
-                <span className="font-editorial text-lg sm:text-2xl xl:text-[24px] 2xl:text-[26px] tracking-[0.04em] sm:tracking-[0.06em] text-[#30241F] group-hover:text-[#713B43] transition-colors font-medium whitespace-nowrap block leading-tight">
-                  KHODAL FASHION
-                </span>
-                <span className="block text-[10px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.2em] xl:tracking-[0.14em] 2xl:tracking-[0.18em] uppercase text-[#AD8A53] font-sans font-medium mt-1 whitespace-nowrap">
-                  The Art of Royal Textiles • Surat
-                </span>
+            <div className="shrink-0 flex items-center">
+              <Link href="/" className="group inline-flex items-center" aria-label="Reewaj Fabrics Home">
+                <img
+                  src="/logo-navbar.svg"
+                  alt="Reewaj Fabrics"
+                  className="h-9 sm:h-11 w-auto object-contain transition-opacity group-hover:opacity-85"
+                />
               </Link>
             </div>
 
@@ -200,22 +197,6 @@ export default function Navbar() {
                 )}
               </div>
 
-              {/* AI Try-On */}
-              <Link
-                href="/ai-tryon"
-                className={`text-[12px] uppercase tracking-[0.1em] font-sans font-medium transition-colors whitespace-nowrap inline-flex items-center gap-1.5 ${
-                  pathname === '/ai-tryon'
-                    ? 'text-[#713B43] font-semibold'
-                    : 'text-[#30241F]/85 hover:text-[#AD8A53]'
-                }`}
-              >
-                <span>AI Try-On</span>
-                <span className="hidden 2xl:inline-flex px-1.5 py-0.5 text-[11px] tracking-wider uppercase bg-[#AD8A53] text-[#FAF8F3] font-semibold rounded-sm items-center gap-0.5">
-                  <Sparkles className="w-2.5 h-2.5" />
-                  Studio
-                </span>
-              </Link>
-
               {/* Craftsmanship */}
               <Link
                 href="/craftsmanship"
@@ -242,7 +223,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   className={`text-[12px] uppercase tracking-[0.1em] font-sans font-medium transition-colors whitespace-nowrap inline-flex items-center gap-1 ${
-                    pathname === '/job-work' || pathname === '/wholesale-b2b'
+                    pathname === '/wholesale-b2b'
                       ? 'text-[#713B43] font-semibold'
                       : 'text-[#30241F]/85 hover:text-[#AD8A53]'
                   }`}
@@ -254,7 +235,7 @@ export default function Navbar() {
                 {servicesDropdown && (
                   <div className="absolute top-full left-0 w-64 bg-[#FAF8F3] border border-[#AD8A53]/35 shadow-xl p-3 animate-fadeIn z-50">
                     <div className="text-[11px] uppercase tracking-wider text-[#AD8A53] font-semibold pb-1.5 mb-2 border-b border-[#AD8A53]/20">
-                      Commercial & Job-Work
+                      Commercial B2B Services
                     </div>
                     <div className="space-y-1">
                       {serviceLinks.map((item) => (
@@ -299,7 +280,7 @@ export default function Navbar() {
                 {atelierDropdown && (
                   <div className="absolute top-full left-0 w-64 bg-[#FAF8F3] border border-[#AD8A53]/35 shadow-xl p-3 animate-fadeIn z-50">
                     <div className="text-[11px] uppercase tracking-wider text-[#AD8A53] font-semibold pb-1.5 mb-2 border-b border-[#AD8A53]/20">
-                      House of Khodal Fashion
+                      House of Reewaj Fabrics
                     </div>
                     <div className="space-y-1">
                       {atelierLinks.map((item) => (
@@ -333,15 +314,6 @@ export default function Navbar() {
 
             {/* 3. Right Action Buttons */}
             <div className="shrink-0 flex items-center gap-2 sm:gap-3 xl:gap-5">
-              {/* Quick AI Studio Button for Tablets / Mid Screens */}
-              <Link
-                href="/ai-tryon"
-                className="hidden md:inline-flex xl:hidden items-center gap-1 px-2.5 py-1 text-[11px] uppercase tracking-wider border border-[#AD8A53]/50 text-[#AD8A53] rounded-sm font-semibold"
-              >
-                <Sparkles className="w-3 h-3" />
-                <span>AI Studio</span>
-              </Link>
-
               {/* Search Toggle Button */}
               <button
                 onClick={() => setSearchOpen(!searchOpen)}
@@ -460,37 +432,12 @@ export default function Navbar() {
             </Link>
 
             <Link
-              href="/ai-tryon"
-              className={`text-base font-serif tracking-wide flex items-center justify-between py-2 border-b border-[#AD8A53]/10 ${
-                pathname === '/ai-tryon' ? 'text-[#713B43] font-semibold' : 'text-[#30241F]'
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <span>AI Virtual Try-On Studio</span>
-                <span className="px-1.5 py-0.5 text-[11px] bg-[#AD8A53] text-[#FAF8F3] uppercase tracking-wider rounded font-sans">
-                  NEW
-                </span>
-              </div>
-              <Sparkles className="w-4 h-4 text-[#AD8A53]" />
-            </Link>
-
-            <Link
               href="/craftsmanship"
               className={`text-base font-serif tracking-wide flex items-center justify-between py-2 border-b border-[#AD8A53]/10 ${
                 pathname === '/craftsmanship' ? 'text-[#713B43] font-semibold' : 'text-[#30241F]'
               }`}
             >
               <span>Craftsmanship & Embroidery</span>
-              <ArrowUpRight className="w-4 h-4 text-[#AD8A53]/60" />
-            </Link>
-
-            <Link
-              href="/job-work"
-              className={`text-base font-serif tracking-wide flex items-center justify-between py-2 border-b border-[#AD8A53]/10 ${
-                pathname === '/job-work' ? 'text-[#713B43] font-semibold' : 'text-[#30241F]'
-              }`}
-            >
-              <span>Custom Job-Work Bay</span>
               <ArrowUpRight className="w-4 h-4 text-[#AD8A53]/60" />
             </Link>
 
@@ -513,7 +460,7 @@ export default function Navbar() {
                   href="/about"
                   className="block text-[17px] font-serif text-[#30241F] hover:text-[#713B43]"
                 >
-                  About Khodal Fashion
+                  About Reewaj Fabrics
                 </Link>
                 <Link
                   href="/process-quality"

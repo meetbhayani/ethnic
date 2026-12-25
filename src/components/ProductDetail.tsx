@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import {
   Gem,
-  Sparkles,
   ShieldCheck,
   CheckCircle2,
   Clock,
@@ -140,25 +139,6 @@ export default function ProductDetail({ fabric, relatedFabrics }: { fabric: Fabr
             <p className="text-xs sm:text-sm text-[#30241F]/85 font-sans leading-relaxed mb-6">
               {fabric.description}
             </p>
-
-            {/* AI Try-On Prominent Action Banner */}
-            <div className="bg-[#252321] text-[#FAF8F3] p-4 border border-[#AD8A53]/40 mb-6 flex items-center justify-between shadow-lg">
-              <div>
-                <span className="flex items-center gap-1.5 text-[12px] uppercase tracking-widest text-[#AD8A53] font-semibold">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  Virtual Visualization
-                </span>
-                <p className="text-base text-[#FAF8F3] font-serif mt-0.5">
-                  Preview this fabric on a 3D Sherwani or Kurta avatar
-                </p>
-              </div>
-              <Link
-                href={`/ai-tryon?fabric=${fabric.id}`}
-                className="whitespace-nowrap px-4 py-2 bg-[#AD8A53] hover:bg-[#91703E] text-[#FAF8F3] text-[12px] uppercase tracking-widest font-semibold transition-colors shadow"
-              >
-                TRY WITH AI
-              </Link>
-            </div>
 
             {/* Specifications Table */}
             <div className="border border-[#AD8A53]/25 bg-[#F4EFE6]/50 p-4 mb-6">

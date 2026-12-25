@@ -3,7 +3,7 @@ import AdminProvider from '@/components/admin/AdminProvider';
 import AdminShell from '@/components/admin/AdminShell';
 
 export const metadata: Metadata = {
-  title: 'Admin | Khodal Fashion',
+  title: 'Admin | Reewaj Fabrics',
   robots: { index: false, follow: false },
 };
 

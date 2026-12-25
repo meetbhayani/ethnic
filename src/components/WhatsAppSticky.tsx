@@ -11,7 +11,7 @@ export default function WhatsAppSticky() {
 
   const directUrl = generateWhatsAppUrl({
     sourcePage: 'Floating Concierge',
-    customNote: 'Hello Khodal Fashion team, I am looking to enquire about your men’s ethnic fabric collections and wholesale prices.',
+    customNote: 'Hello Reewaj Fabrics team, I am looking to enquire about your men’s ethnic fabric collections and wholesale prices.',
   });
 
   return (
@@ -66,7 +66,7 @@ export default function WhatsAppSticky() {
           href={directUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Connect with Khodal Fashion on WhatsApp"
+          aria-label="Connect with Reewaj Fabrics on WhatsApp"
           className="group relative flex items-center justify-center w-14 h-14 bg-[#25D366] hover:bg-[#1EBE5A] text-white rounded-full shadow-[0_10px_25px_-5px_rgba(37,211,102,0.6)] transition-transform hover:scale-105"
         >
           <WhatsAppIcon className="w-8 h-8" />

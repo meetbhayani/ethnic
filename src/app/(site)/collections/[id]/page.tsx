@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     `${fabric.readyStock ? 'Ready stock' : 'Made to order'} in Surat. ${fabric.description}`.slice(0, 300);
 
   return {
-    // `absolute` because the /collections layout sets its own title, which stops the root "%s | Khodal Fashion" template.
-    title: { absolute: `${title} | Khodal Fashion` },
+    // `absolute` because the /collections layout sets its own title, which stops the root "%s | Reewaj Fabrics" template.
+    title: { absolute: `${title} | Reewaj Fabrics` },
     description: description.slice(0, 160),
     alternates: { canonical: `/collections/${fabric.id}` },
     openGraph: {
@@ -51,7 +51,7 @@ export default async function ProductPage({ params }: { params: { id: string } }
     category: fabric.categoryLabel,
     material: fabric.baseFabric,
     color: fabric.color,
-    brand: { '@type': 'Brand', name: 'Khodal Fashion' },
+    brand: { '@type': 'Brand', name: 'Reewaj Fabrics' },
     url: `${SITE_URL}/collections/${fabric.id}`,
   };
 

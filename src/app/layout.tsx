@@ -13,13 +13,13 @@ const cormorant = Cormorant_Garamond({
 });
 const dmSans = DM_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-dm-sans', display: 'swap' });
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://khodalfashion.com').replace(/\/+$/, '');
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://reewajfabrics.com').replace(/\/+$/, '');
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Khodal Fashion | Men’s Ethnic Embroidered Fabrics, Surat',
-    template: '%s | Khodal Fashion',
+    default: 'Reewaj Fabrics | Men’s Ethnic Embroidered Fabrics, Surat',
+    template: '%s | Reewaj Fabrics',
   },
   description:
     'Surat textile house supplying men’s ethnic embroidered fabrics for Sherwanis, Kurtas, Jodhpuri suits and Indo-Western wear. Wholesale and custom embroidery job-work.',
@@ -31,15 +31,15 @@ export const metadata: Metadata = {
     'zari embroidery fabric',
     'mens kurta fabric wholesale',
     'embroidery job work surat',
-    'khodal fashion surat',
+    'reewaj fabrics surat',
   ],
-  authors: [{ name: 'Khodal Fashion' }],
+  authors: [{ name: 'Reewaj Fabrics' }],
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Khodal Fashion | Men’s Ethnic Embroidered Fabrics, Surat',
+    title: 'Reewaj Fabrics | Men’s Ethnic Embroidered Fabrics, Surat',
     description: 'Wholesale men’s ethnic embroidered fabrics & custom embroidery job-work from Surat, Gujarat.',
     url: SITE_URL,
-    siteName: 'Khodal Fashion',
+    siteName: 'Reewaj Fabrics',
     locale: 'en_IN',
     type: 'website',
   },

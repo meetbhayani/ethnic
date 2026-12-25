@@ -256,7 +256,7 @@ function AuthFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-stone-100 px-4">
       <div className="mb-6 text-center">
-        <p className="font-editorial text-xl tracking-[0.08em] text-[#30241F]">KHODAL FASHION</p>
+        <p className="font-editorial text-xl tracking-[0.08em] text-[#30241F]">REEWAJ FABRICS</p>
         <p className="text-xs uppercase tracking-widest text-stone-500">Admin</p>
       </div>
       <div className="w-full max-w-sm rounded-xl border border-stone-200 bg-white p-8 shadow-sm">{children}</div>

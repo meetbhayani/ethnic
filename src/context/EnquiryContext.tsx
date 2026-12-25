@@ -143,7 +143,7 @@ export function EnquiryProvider({
     sourcePage?: string;
   }) => {
     const lines = [
-      '👑 *KHODAL FASHION — B2B FABRIC ENQUIRY*',
+      '👑 *REEWAJ FABRICS — B2B FABRIC ENQUIRY*',
       '--------------------------------------',
       `*Source:* ${sourcePage || 'Official Website'}`,
     ];

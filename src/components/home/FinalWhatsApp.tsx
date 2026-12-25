@@ -83,7 +83,7 @@ export default function FinalWhatsApp() {
     const i = INTENTS.find((x) => x.id === intent) ?? INTENTS[0];
     const forGarment = garment === 'Not sure yet' ? '' : ` for ${garment}`;
     const fabricPart = fabric ? ` I like the "${fabric.name}" design (${fabric.technique.toLowerCase()}).` : '';
-    return `Hello Khodal Fashion, ${i.sentence}${forGarment}.${fabricPart}`;
+    return `Hello Reewaj Fabrics, ${i.sentence}${forGarment}.${fabricPart}`;
   }, [intent, garment, fabric]);
 
   const note = customNote ?? autoNote;
@@ -121,11 +121,11 @@ export default function FinalWhatsApp() {
   const stubFabric = fabric ?? SWATCHES[Math.min(1, SWATCHES.length - 1)];
 
   return (
-    <section id="whatsapp-enquiry" className="relative bg-[#FAF8F3] py-14 sm:py-20 overflow-hidden">
-      <div aria-hidden className="absolute inset-0 weave-texture opacity-60 pointer-events-none" />
+    <section id="whatsapp-enquiry" className="relative bg-[#F3ECE1] py-14 sm:py-20 overflow-hidden">
+      <div aria-hidden className="absolute inset-0 weave-texture opacity-40 pointer-events-none" />
 
       <Reveal variant="scale" className="relative max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="ticket flex flex-col lg:flex-row">
+        <div className="ticket flex flex-col lg:flex-row rounded-3xl overflow-hidden shadow-2xl">
           {/* ───────── Ticket body ───────── */}
           <div className="ticket-main relative flex-1 min-w-0 bg-gradient-to-br from-[#5C1A27] via-[#4D1721] to-[#3B0E17] text-[#FAF8F3]">
             <div aria-hidden className="absolute inset-0 weave-texture opacity-25 pointer-events-none" />
@@ -134,7 +134,7 @@ export default function FinalWhatsApp() {
             {/* Ticket header strip */}
             <div className="relative flex items-center justify-between gap-3 px-8 sm:px-12 py-3.5 border-b border-dashed border-[#C8A974]/30 text-[12px] sm:text-[13px] uppercase tracking-widest">
               <span className="flex items-center gap-2 font-semibold text-[#FAF8F3]">
-                <span className="w-2 h-2 rounded-full bg-[#25D366]" /> Khodal Fashion · Surat Sales Desk
+                <span className="w-2 h-2 rounded-full bg-[#25D366]" /> Reewaj Fabrics · Surat Sales Desk
               </span>
               <span className="hidden sm:inline text-[#C8A974]">B2B Enquiry Pass</span>
             </div>
@@ -281,10 +281,10 @@ export default function FinalWhatsApp() {
               {/* Chat header */}
               <div className="flex items-center gap-3 bg-[#075E54] px-4 py-3">
                 <span className="w-10 h-10 rounded-full bg-[#FAF8F3] text-[#5C1A27] font-editorial text-sm flex items-center justify-center">
-                  KF
+                  RF
                 </span>
                 <span className="flex-1 min-w-0">
-                  <span className="block text-sm font-semibold text-white truncate">Khodal Fashion — Sales Desk</span>
+                  <span className="block text-sm font-semibold text-white truncate">Reewaj Fabrics — Sales Desk</span>
                   <span className="block text-[13px] text-white/70">Surat, Gujarat · Business account</span>
                 </span>
                 <ShieldCheck className="w-5 h-5 text-white/80" />

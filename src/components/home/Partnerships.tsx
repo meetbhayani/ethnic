@@ -50,7 +50,7 @@ export default function Partnerships() {
   };
 
   return (
-    <section className="relative bg-[#F4EFE6] py-20 sm:py-28">
+    <section className="relative bg-[#E8DEC8] py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12 sm:mb-16">
           <div className="lg:col-span-7">
@@ -58,7 +58,7 @@ export default function Partnerships() {
             <SplitWords
               text="Built for the businesses that dress India’s grooms."
               accent={['grooms.']}
-              accentClassName="italic font-serif text-[#713B43]"
+              accentClassName="italic font-serif text-[#520e1b]"
               className="font-editorial text-4xl sm:text-5xl leading-[1.1] text-[#30241F]"
             />
           </div>
@@ -75,7 +75,7 @@ export default function Partnerships() {
             <Reveal key={p.who} delay={i * 100}>
               <article
                 onPointerMove={track}
-                className="group relative h-full overflow-hidden bg-[#FAF8F3] border border-[#AD8A53]/25 hover:border-[#AD8A53] transition-colors duration-500 flex flex-col"
+                className="group relative h-full overflow-hidden rounded-3xl bg-[#FAF6EE] border border-[#AD8A53]/30 hover:border-[#520e1b]/50 shadow-sm transition-all duration-500 flex flex-col"
               >
                 {/* Cursor spotlight */}
                 <div
@@ -93,8 +93,8 @@ export default function Partnerships() {
                     alt=""
                     className="w-full h-full object-cover transition-transform duration-[1400ms] group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#FAF8F3]" />
-                  <span className="absolute left-5 bottom-0 translate-y-1/2 w-12 h-12 rounded-full bg-[#30241F] text-[#C8A974] flex items-center justify-center shadow-lg transition-transform duration-500 group-hover:rotate-[360deg]">
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#FAF6EE]" />
+                  <span className="absolute left-5 bottom-0 translate-y-1/2 w-12 h-12 rounded-full bg-[#520e1b] text-[#E3C98F] flex items-center justify-center shadow-lg transition-transform duration-500 group-hover:rotate-[360deg]">
                     <p.icon className="w-5 h-5" />
                   </span>
                 </div>
@@ -113,7 +113,7 @@ export default function Partnerships() {
                   <a
                     href={generateWhatsAppUrl({
                       sourcePage: `Home Partnerships — ${p.who}`,
-                      customNote: `Hello Khodal Fashion, we are a ${p.who.toLowerCase().replace(/s$/, '')} and would like to discuss a business partnership for men’s ethnic fabrics.`,
+                      customNote: `Hello Reewaj Fabrics, we are a ${p.who.toLowerCase().replace(/s$/, '')} and would like to discuss a business partnership for men’s ethnic fabrics.`,
                     })}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -131,7 +131,7 @@ export default function Partnerships() {
         <Reveal className="mt-10 text-center">
           <Link
             href="/wholesale-b2b"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-[#30241F] border-b border-[#AD8A53] pb-1 hover:text-[#713B43]"
+            className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#FAF6EE]/80 border border-[#AD8A53]/40 text-xs uppercase tracking-widest font-semibold text-[#520e1b] hover:bg-[#520e1b] hover:text-[#FAF8F3] transition-colors"
           >
             Wholesale & B2B terms <ArrowUpRight className="w-4 h-4" />
           </Link>

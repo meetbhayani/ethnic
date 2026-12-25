@@ -19,7 +19,7 @@ const MODES = {
     ],
     steps: ['Pick a design code', 'Confirm metres & colour', 'Packed & dispatched from Surat'],
     fallbackIds: ['red-sequin-lattice', 'purple-zari-vine', 'gold-pearl-net'],
-    note: 'Hello Khodal Fashion, I would like to check ready-stock availability for your fabrics.',
+    note: 'Hello Reewaj Fabrics, I would like to check ready-stock availability for your fabrics.',
   },
   custom: {
     label: 'Made to Order',
@@ -32,7 +32,7 @@ const MODES = {
     ],
     steps: ['Share sketch or reference', 'Digitising & sample strike-off', 'Approval, then bulk production'],
     fallbackIds: ['teal-floral-applique', 'gold-pearl-geometric', 'beige-leaf-pearl'],
-    note: 'Hello Khodal Fashion, I would like to discuss a made-to-order / custom embroidery fabric.',
+    note: 'Hello Reewaj Fabrics, I would like to discuss a made-to-order / custom embroidery fabric.',
   },
 } as const;
 
@@ -50,7 +50,7 @@ export default function StockOrMade() {
     : m.fallbackIds.map((id) => pick(id));
 
   return (
-    <section className="relative bg-[#FAF8F3] py-20 sm:py-28 overflow-hidden">
+    <section className="relative bg-[#F3ECE1] py-20 sm:py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto">
           <div className="flex justify-center">
@@ -59,17 +59,17 @@ export default function StockOrMade() {
           <SplitWords
             text="Ready Stock & Made to Order."
             accent={['&']}
-            accentClassName="italic font-serif text-[#713B43]"
+            accentClassName="italic font-serif text-[#520e1b]"
             className="font-editorial text-4xl sm:text-5xl leading-[1.1] text-[#30241F]"
           />
         </div>
 
         {/* Toggle */}
         <Reveal delay={200} className="mt-10 flex justify-center">
-          <div role="tablist" className="relative grid grid-cols-2 p-1.5 bg-[#F4EFE6] border border-[#AD8A53]/30 rounded-full w-full max-w-md">
+          <div role="tablist" className="relative grid grid-cols-2 p-1.5 bg-[#E8DEC8] border border-[#AD8A53]/35 rounded-full w-full max-w-md shadow-inner">
             <span
               aria-hidden
-              className="absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-6px)] rounded-full bg-[#30241F] shadow-lg transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.18,1)]"
+              className="absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-6px)] rounded-full bg-[#520e1b] shadow-lg transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.18,1)]"
               style={{ transform: mode === 'custom' ? 'translateX(100%)' : 'translateX(0)' }}
             />
             {(Object.keys(MODES) as Mode[]).map((key) => (
@@ -102,7 +102,7 @@ export default function StockOrMade() {
                     style={{ transform: `translateX(${x}%) rotate(${rot}deg)`, zIndex: i }}
                   >
                     <div
-                      className="w-full h-full border-[6px] border-[#FAF8F3] shadow-2xl overflow-hidden animate-fade-up-in"
+                      className="w-full h-full rounded-2xl border-[6px] border-[#FAF6EE] shadow-2xl overflow-hidden animate-fade-up-in"
                       style={{ animationDelay: `${i * 120}ms` }}
                     >
                       <img
@@ -116,8 +116,8 @@ export default function StockOrMade() {
               })}
               <span
                 key={mode}
-                className={`absolute top-2 right-2 sm:right-8 z-20 px-4 py-2 text-[12px] uppercase tracking-widest font-semibold shadow-lg animate-fade-up-in ${
-                  mode === 'ready' ? 'bg-emerald-700 text-white' : 'bg-[#713B43] text-[#FAF8F3]'
+                className={`absolute top-2 right-2 sm:right-8 z-20 px-4 py-2 rounded-full text-[12px] uppercase tracking-widest font-semibold shadow-lg animate-fade-up-in ${
+                  mode === 'ready' ? 'bg-emerald-700 text-white' : 'bg-[#520e1b] text-[#FAF8F3]'
                 }`}
               >
                 {mode === 'ready' ? '● In stock' : '✦ Custom'}
@@ -134,10 +134,10 @@ export default function StockOrMade() {
               {m.facts.map((f, i) => (
                 <div
                   key={f.k}
-                  className="bg-[#F4EFE6] border border-[#AD8A53]/20 p-4 animate-fade-up-in"
+                  className="bg-[#FAF6EE] rounded-2xl border border-[#AD8A53]/25 p-4 shadow-sm animate-fade-up-in"
                   style={{ animationDelay: `${100 + i * 90}ms` }}
                 >
-                  <f.icon className="w-5 h-5 text-[#AD8A53]" />
+                  <f.icon className="w-5 h-5 text-[#520e1b]" />
                   <dt className="mt-3 text-[11px] uppercase tracking-widest text-[#30241F]/70">{f.k}</dt>
                   <dd className="mt-1 text-sm font-semibold text-[#30241F]">{f.v}</dd>
                 </div>
@@ -151,7 +151,7 @@ export default function StockOrMade() {
                   className="flex items-center gap-4 animate-fade-up-in"
                   style={{ animationDelay: `${250 + i * 90}ms` }}
                 >
-                  <span className="w-8 h-8 shrink-0 rounded-full border border-[#AD8A53] text-[#AD8A53] font-editorial text-sm flex items-center justify-center">
+                  <span className="w-8 h-8 shrink-0 rounded-full border border-[#520e1b]/50 bg-[#FAF6EE] text-[#520e1b] font-editorial text-sm flex items-center justify-center">
                     {i + 1}
                   </span>
                   <span className="text-sm text-[#30241F]">{s}</span>
@@ -164,18 +164,18 @@ export default function StockOrMade() {
                 href={generateWhatsAppUrl({ sourcePage: `Home ${m.label}`, customNote: m.note })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#25D366] hover:bg-[#1fb757] text-white text-[13px] uppercase tracking-widest font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1fb757] text-white text-[13px] uppercase tracking-widest font-semibold transition-colors shadow-sm"
               >
                 <WhatsAppIcon className="w-4 h-4" />
                 {mode === 'ready' ? 'Check availability' : 'Discuss a custom design'}
               </a>
               <a
-                href={mode === 'ready' ? '/collections' : '/job-work'}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#AD8A53] text-[#30241F] hover:bg-[#F4EFE6] text-[13px] uppercase tracking-widest font-semibold"
+                href={mode === 'ready' ? '/collections' : '/wholesale-b2b'}
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-[#AD8A53] bg-[#FAF6EE]/70 text-[#30241F] hover:bg-[#FAF6EE] text-[13px] uppercase tracking-widest font-semibold transition-colors"
               >
                 {mode === 'ready' ? 'Browse catalogue' : (
                   <>
-                    <Wand2 className="w-4 h-4 text-[#AD8A53]" /> Job-work details
+                    <Wand2 className="w-4 h-4 text-[#AD8A53]" /> Custom order details
                   </>
                 )}
                 <ArrowUpRight className="w-4 h-4" />

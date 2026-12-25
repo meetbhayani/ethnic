@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Mail, MapPin, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, ShieldCheck } from 'lucide-react';
 import { useEnquiry } from '@/context/EnquiryContext';
 import { useCategoryShown, useCraftLinks } from '@/context/SiteContentContext';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
@@ -13,36 +13,40 @@ export default function Footer() {
   const craftLinks = useCraftLinks();
 
   return (
-    <footer className="bg-[#252321] text-[#FAF8F3] border-t border-[#30241F] pt-16 pb-12">
+    <footer className="bg-[#520e1b] text-[#FAF8F3] border-t border-[#3D0914] pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Editorial Banner */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-[#30241F]/80">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-[#FAF8F3]/15">
           <div className="lg:col-span-6 space-y-4">
             <p className="text-[12px] uppercase tracking-ultra text-[#AD8A53] font-sans font-semibold">
               The Sovereign Fabric House • Surat, India
             </p>
-            <h3 className="font-editorial text-3xl sm:text-4xl md:text-5xl tracking-wide text-[#FAF8F3]">
-              KHODAL FASHION
-            </h3>
+            <Link href="/" className="inline-block">
+              <img
+                src="/logo-full.svg"
+                alt="Reewaj Fabrics"
+                className="h-24 sm:h-28 w-auto object-contain"
+              />
+            </Link>
             <p className="text-[#C9BBA7] text-xs sm:text-sm font-sans leading-relaxed max-w-xl">
               Specialized master weavers and computerized embroidery artisans delivering royal embroidered fabrics to prestigious Indian menswear labels, Sherwani manufacturers, boutique couturiers, and textile merchants across the globe.
             </p>
             <div className="pt-2 flex items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#30241F] border border-[#AD8A53]/30 text-[#AD8A53] text-[12px] tracking-widest uppercase">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#3D0914] border border-[#E3C98F]/35 text-[#E3C98F] text-[12px] tracking-widest uppercase">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 B2B Verified Textile Partner
               </span>
-              <span className="text-xs text-[#C9BBA7]">Surat Textile Ecosystem</span>
+              <span className="text-xs text-[#F1EAD8]/80">Surat Textile Ecosystem</span>
             </div>
           </div>
 
           <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
-            <div className="bg-[#30241F] p-6 border border-[#AD8A53]/20">
-              <p className="text-[13px] uppercase tracking-widest text-[#AD8A53] font-semibold mb-2">
+            <div className="bg-[#3D0914] rounded-2xl p-6 border border-[#E3C98F]/25">
+              <p className="text-[13px] uppercase tracking-widest text-[#E3C98F] font-semibold mb-2">
                 Important Business Clarification
               </p>
-              <p className="text-xs text-[#C9BBA7] leading-relaxed">
-                Khodal Fashion supplies <strong>unstitched embroidered fabrics</strong> by the metre and executes <strong>custom embroidery job-work</strong>. We do not manufacture or sell finished stitched garments (Sherwanis or Kurtas). Lookbook images represent fabric styling inspiration.
+              <p className="text-xs text-[#F1EAD8]/85 leading-relaxed">
+                Reewaj Fabrics supplies <strong>unstitched embroidered fabrics</strong> by the metre and executes <strong>custom embroidery job-work</strong>. We do not manufacture or sell finished stitched garments (Sherwanis or Kurtas). Lookbook images represent fabric styling inspiration.
               </p>
             </div>
 
@@ -51,18 +55,11 @@ export default function Footer() {
                 href={generateWhatsAppUrl({ sourcePage: 'Footer Priority Desk' })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#AD8A53] hover:bg-[#91703E] text-[#FAF8F3] px-5 py-2.5 text-xs uppercase tracking-widest font-sans font-medium transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-[#AD8A53] hover:bg-[#91703E] text-[#FAF8F3] px-6 py-2.5 text-xs uppercase tracking-widest font-sans font-medium transition-colors"
               >
                 <WhatsAppIcon className="w-4 h-4" />
                 <span>Direct WhatsApp Enquiry</span>
               </a>
-              <Link
-                href="/ai-tryon"
-                className="inline-flex items-center gap-2 border border-[#AD8A53]/50 hover:border-[#AD8A53] text-[#FAF8F3] px-5 py-2.5 text-xs uppercase tracking-widest font-sans font-medium transition-colors"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#AD8A53]" />
-                <span>Launch AI Try-On Studio</span>
-              </Link>
             </div>
           </div>
         </div>
@@ -120,11 +117,6 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/job-work" className="hover:text-[#FAF8F3] transition-colors">
-                  Custom Job-Work Bay
-                </Link>
-              </li>
-              <li>
                 <Link href="/gallery" className="hover:text-[#FAF8F3] transition-colors">
                   Macro Craftsmanship Gallery
                 </Link>
@@ -141,11 +133,6 @@ export default function Footer() {
               <li>
                 <Link href="/wholesale-b2b" className="hover:text-[#FAF8F3] transition-colors">
                   Wholesale Buyer Portal
-                </Link>
-              </li>
-              <li>
-                <Link href="/job-work" className="hover:text-[#FAF8F3] transition-colors">
-                  Custom Embroidery Services
                 </Link>
               </li>
               <li>
@@ -183,11 +170,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/policies#ai-policy" className="hover:text-[#FAF8F3] transition-colors">
-                  AI Image Upload & Usage Policy
-                </Link>
-              </li>
-              <li>
                 <Link href="/policies#enquiry-policy" className="hover:text-[#FAF8F3] transition-colors">
                   Enquiry & Order Policy
                 </Link>
@@ -214,7 +196,7 @@ export default function Footer() {
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-[#AD8A53] shrink-0 mt-0.5" />
                 <span>
-                  Khodal Fashion, Ring Road Textile Market Zone, Surat, Gujarat — 395002, India
+                  Reewaj Fabrics, Ring Road Textile Market Zone, Surat, Gujarat — 395002, India
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -223,7 +205,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#AD8A53] shrink-0" />
-                <span>b2b@khodalfashion.com</span>
+                <span>b2b@reewajfabrics.com</span>
               </div>
               <p className="text-[13px] text-[#C9BBA7]/70 pt-1">
                 Visiting Hours: Mon – Sat, 10:30 AM – 7:30 PM (By prior appointment)
@@ -234,7 +216,7 @@ export default function Footer() {
 
         {/* Bottom Editorial Legal Bar */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-[#C9BBA7]/70 font-sans gap-4">
-          <p>© {new Date().getFullYear()} KHODAL FASHION. All Rights Reserved. Surat, Gujarat, India.</p>
+          <p>© {new Date().getFullYear()} REEWAJ FABRICS. All Rights Reserved. Surat, Gujarat, India.</p>
           <p className="text-center md:text-right text-[13px]">
             Master Craftsmen in Royal Men’s Ethnic Embroidered Fabrics & Custom Job-Work.
           </p>

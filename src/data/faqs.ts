@@ -10,7 +10,7 @@ export const FAQS_DATA: FAQItem[] = [
     id: 'faq-1',
     category: 'Products & Fabric Offerings',
     question: 'What types of men’s ethnic fabrics do you specialize in?',
-    answer: 'Khodal Fashion specializes exclusively in unstitched and semi-embellished premium fabrics for men’s ethnic wear. Our catalogue includes heavy embroidered Sherwani fabrics, Kurta lengths, Jodhpuri and Bandhgala materials, modern Indo-Western fabrics, and custom designer textiles featuring zari, cutdana, beadwork, and resham.',
+    answer: 'Reewaj Fabrics specializes exclusively in unstitched and semi-embellished premium fabrics for men’s ethnic wear. Our catalogue includes heavy embroidered Sherwani fabrics, Kurta lengths, Jodhpuri and Bandhgala materials, modern Indo-Western fabrics, and custom designer textiles featuring zari, cutdana, beadwork, and resham.',
   },
   {
     id: 'faq-2',
@@ -41,12 +41,6 @@ export const FAQS_DATA: FAQItem[] = [
     category: 'Custom Job Work & Design',
     question: 'Can you execute custom embroidery on our own provided fabrics?',
     answer: 'Absolutely. We offer complete custom embroidery and job-work services. Clients can either send their own base fabrics (such as pure silks, velvets, or suiting blends) to our Surat facility, or select from our verified base fabric inventory. Our digitizing and sampling team can develop patterns based on your sketches or reference swatches.',
-  },
-  {
-    id: 'faq-7',
-    category: 'AI Virtual Try-On',
-    question: 'How does the AI Virtual Try-On preview work?',
-    answer: 'Our AI Try-On tool allows designers and buyers to visualize how any Khodal Fashion fabric design would appear draped onto different menswear silhouettes (Sherwani, Kurta, Jodhpuri, or Indo-Western). Please note that AI previews are illustrative simulations to assist conceptual visualization and do not guarantee exact color calibration, seam fit, or physical weight.',
   },
   {
     id: 'faq-8',

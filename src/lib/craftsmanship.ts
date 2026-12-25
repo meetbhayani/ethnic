@@ -52,7 +52,7 @@ export const DEFAULT_CRAFT_PAGE: CraftPageContent = {
   title: 'Craftsmanship &',
   titleAccent: 'Royal Embroidery',
   intro:
-    'At Khodal Fashion, embroidery is not a superficial surface embellishment—it is an architectural discipline. We engineer unstitched men’s ethnic textiles that retain tension, luster, and razor-sharp drape through heavy bespoke tailoring.',
+    'At Reewaj Fabrics, embroidery is not a superficial surface embellishment—it is an architectural discipline. We engineer unstitched men’s ethnic textiles that retain tension, luster, and razor-sharp drape through heavy bespoke tailoring.',
   qualityEyebrow: 'From Fabric to Dispatch',
   qualityTitle: 'How Our Fabrics Are Made',
   qualityIntro: 'Every fabric passes through six stages in our Surat workshop, from choosing the base fabric to final inspection and dispatch.',

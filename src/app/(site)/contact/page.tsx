@@ -66,7 +66,7 @@ export default function ContactPage() {
           Surat Commercial Headquarters
         </span>
         <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl text-[#30241F] mb-4">
-          Connect with Khodal Fashion
+          Connect with Reewaj Fabrics
         </h1>
         <p className="text-xs sm:text-sm md:text-base text-[#30241F]/80 font-sans max-w-3xl leading-relaxed">
           We welcome commercial buyers, Sherwani manufacturers, boutique owners, and fashion labels. Reach out directly to discuss fabric availability, custom embroidery job-work, or schedule a physical showroom visit in Surat.
@@ -87,7 +87,7 @@ export default function ContactPage() {
                 <div>
                   <strong className="block text-[#30241F] font-semibold">Registered Facility:</strong>
                   <span className="text-[#30241F]/80">
-                    Khodal Fashion, Ring Road Textile Market Zone, Surat, Gujarat — 395002, India
+                    Reewaj Fabrics, Ring Road Textile Market Zone, Surat, Gujarat — 395002, India
                   </span>
                 </div>
               </div>
@@ -111,8 +111,8 @@ export default function ContactPage() {
                 <Mail className="w-4 h-4 text-[#AD8A53] shrink-0 mt-0.5" />
                 <div>
                   <strong className="block text-[#30241F] font-semibold">Commercial Email:</strong>
-                  <a href="mailto:b2b@khodalfashion.com" className="text-[#30241F]/80 hover:underline">
-                    b2b@khodalfashion.com
+                  <a href="mailto:b2b@reewajfabrics.com" className="text-[#30241F]/80 hover:underline">
+                    b2b@reewajfabrics.com
                   </a>
                 </div>
               </div>
@@ -155,7 +155,7 @@ export default function ContactPage() {
             <div className="aspect-[16/9] w-full bg-[#30241F] border border-[#AD8A53]/20 flex items-center justify-center text-center p-4">
               <div className="space-y-1">
                 <Building2 className="w-6 h-6 text-[#AD8A53] mx-auto mb-1" />
-                <p className="text-xs font-semibold text-[#FAF8F3]">Khodal Fashion Atelier Bay</p>
+                <p className="text-xs font-semibold text-[#FAF8F3]">Reewaj Fabrics Atelier Bay</p>
                 <p className="text-[12px] text-[#7A6A58]">Ring Road Commercial Textile Zone, Surat</p>
               </div>
             </div>

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Sparkles, Eye, CheckCircle2, ChevronLeft, ChevronRight, Layers, Gem } from 'lucide-react';
+import { ArrowUpRight, Eye, CheckCircle2, ChevronLeft, ChevronRight, Layers, Gem } from 'lucide-react';
 import { FabricItem } from '@/types';
 import { productPhotos } from '@/lib/fabrics';
 import { useEnquiry } from '@/context/EnquiryContext';
@@ -117,13 +117,6 @@ export default function FabricCard({ fabric }: FabricCardProps) {
               View Full Details
             </Link>
 
-            <Link
-              href={`/ai-tryon?fabric=${fabric.id}`}
-              className="w-full py-2 bg-[#AD8A53] hover:bg-[#91703E] text-[#FAF8F3] text-[12px] tracking-widest uppercase font-sans font-semibold text-center shadow flex items-center justify-center gap-1.5"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[#FAF8F3]" />
-              Try With AI
-            </Link>
           </div>
         </div>
       </div>
@@ -246,15 +239,7 @@ export default function FabricCard({ fabric }: FabricCardProps) {
           </button>
 
           {/* Secondary Quick Action Row */}
-          <div className="grid grid-cols-2 gap-2">
-            <Link
-              href={`/ai-tryon?fabric=${fabric.id}`}
-              className="py-1.5 border border-[#AD8A53] text-[#30241F] hover:bg-[#F4EFE6] text-[11px] tracking-wider uppercase font-semibold text-center flex items-center justify-center gap-1"
-            >
-              <Sparkles className="w-3 h-3 text-[#AD8A53]" />
-              <span>AI Try-On</span>
-            </Link>
-
+          <div>
             <a
               href={generateWhatsAppUrl({
                 productCode: fabric.code,
@@ -263,7 +248,7 @@ export default function FabricCard({ fabric }: FabricCardProps) {
               })}
               target="_blank"
               rel="noopener noreferrer"
-              className="py-1.5 bg-[#25D366] hover:bg-[#20b858] text-white text-[11px] tracking-wider uppercase font-medium text-center flex items-center justify-center gap-1 shadow-sm"
+              className="w-full py-1.5 bg-[#25D366] hover:bg-[#20b858] text-white text-[11px] tracking-wider uppercase font-medium text-center flex items-center justify-center gap-1 shadow-sm"
             >
               <WhatsAppIcon className="w-3 h-3" />
               <span>WhatsApp</span>

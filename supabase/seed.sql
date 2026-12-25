@@ -1,4 +1,4 @@
--- KHODAL FASHION — seed data generated from src/data/fabrics.ts (8 fabrics)
+-- REEWAJ FABRICS — seed data generated from src/data/fabrics.ts (8 fabrics)
 -- Run AFTER schema.sql. Re-running updates existing rows instead of duplicating.
 insert into public.fabrics (
   id, code, name, category, category_label, embroidery_type, embroidery_type_label,

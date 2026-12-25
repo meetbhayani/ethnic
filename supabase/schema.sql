@@ -1,5 +1,5 @@
 -- =============================================================================
--- KHODAL FASHION — SUPABASE SCHEMA
+-- REEWAJ FABRICS — SUPABASE SCHEMA
 -- Run once in: Supabase Dashboard → SQL Editor → New query → paste → Run
 -- Safe to re-run: it uses IF NOT EXISTS / OR REPLACE / DROP POLICY IF EXISTS.
 -- =============================================================================

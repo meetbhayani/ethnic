@@ -23,7 +23,7 @@ export default function BrandIntro() {
   });
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-[#FAF8F3] py-20 sm:py-28 lg:py-32">
+    <section ref={sectionRef} className="relative overflow-hidden bg-[#FAF6EE] py-20 sm:py-28 lg:py-32">
       {/* Golden thread stitched by scrolling */}
       <svg
         aria-hidden
@@ -48,12 +48,12 @@ export default function BrandIntro() {
           <SplitWords
             text="Every Thread Tells a Story."
             accent={['Story.']}
-            accentClassName="italic font-serif text-[#713B43]"
+            accentClassName="italic font-serif text-[#520e1b]"
             className="font-editorial text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-[#30241F]"
           />
           <Reveal delay={200}>
             <p className="mt-7 text-sm sm:text-base text-[#30241F]/80 leading-relaxed">
-              From the textile lanes of Surat, <strong className="font-semibold text-[#30241F]">Khodal Fashion</strong>{' '}
+              From the textile lanes of Surat, <strong className="font-semibold text-[#30241F]">Reewaj Fabrics</strong>{' '}
               creates embroidered fabrics for the most important moments in a man’s wardrobe — the wedding Sherwani,
               the reception Jodhpuri, the festive Kurta.
             </p>
@@ -68,15 +68,15 @@ export default function BrandIntro() {
 
           <Reveal delay={440} className="mt-10 grid grid-cols-3 gap-4 border-t border-[#AD8A53]/25 pt-6">
             <div>
-              <Counter to={85} suffix="+" className="font-editorial text-3xl sm:text-4xl text-[#713B43]" />
+              <Counter to={2500} suffix="+" className="font-editorial text-3xl sm:text-4xl text-[#520e1b]" />
               <p className="text-[12px] sm:text-[13px] uppercase tracking-widest text-[#30241F]/75 mt-1">Curated designs</p>
             </div>
             <div>
-              <Counter to={20} suffix=" m" className="font-editorial text-3xl sm:text-4xl text-[#713B43]" />
+              <Counter to={200} suffix=" m" className="font-editorial text-3xl sm:text-4xl text-[#520e1b]" />
               <p className="text-[12px] sm:text-[13px] uppercase tracking-widest text-[#30241F]/75 mt-1">Ready-stock MOQ</p>
             </div>
             <div>
-              <Counter to={100} suffix=" m" className="font-editorial text-3xl sm:text-4xl text-[#713B43]" />
+              <Counter to={200} suffix=" m" className="font-editorial text-3xl sm:text-4xl text-[#520e1b]" />
               <p className="text-[12px] sm:text-[13px] uppercase tracking-widest text-[#30241F]/75 mt-1">Custom MOQ</p>
             </div>
           </Reveal>
@@ -86,7 +86,7 @@ export default function BrandIntro() {
         <div className="lg:col-span-6 relative h-[440px] sm:h-[540px] lg:h-[600px]">
           <Parallax speed={0.08} className="absolute left-0 top-6 w-[58%] h-[72%]">
             <Reveal variant="unfurl" className="h-full">
-              <div className="fabric-sheen h-full overflow-hidden border border-[#AD8A53]/30 shadow-2xl">
+              <div className="fabric-sheen h-full overflow-hidden rounded-t-[160px] rounded-b-2xl border border-[#AD8A53]/35 shadow-2xl">
                 <img src={COLLAGE[0].src} alt={COLLAGE[0].name} className="w-full h-full object-cover hover:scale-110 transition-transform duration-[1500ms]" />
               </div>
               <p className="mt-2 text-[12px] uppercase tracking-widest text-[#AD8A53]">{COLLAGE[0].technique}</p>
@@ -94,14 +94,14 @@ export default function BrandIntro() {
           </Parallax>
           <Parallax speed={-0.12} className="absolute right-0 top-0 w-[44%] h-[46%]">
             <Reveal variant="unfurl" delay={200} className="h-full">
-              <div className="fabric-sheen h-full overflow-hidden border border-[#AD8A53]/30 shadow-xl">
+              <div className="fabric-sheen h-full overflow-hidden rounded-2xl border border-[#AD8A53]/35 shadow-xl">
                 <img src={COLLAGE[1].src} alt={COLLAGE[1].name} className="w-full h-full object-cover hover:scale-110 transition-transform duration-[1500ms]" />
               </div>
             </Reveal>
           </Parallax>
           <Parallax speed={0.2} className="absolute right-[4%] bottom-0 w-[48%] h-[44%]">
             <Reveal variant="unfurl" delay={350} className="h-full">
-              <div className="fabric-sheen h-full overflow-hidden border-4 border-[#FAF8F3] shadow-2xl">
+              <div className="fabric-sheen h-full overflow-hidden rounded-2xl border-4 border-[#FAF6EE] shadow-2xl">
                 <img src={COLLAGE[2].src} alt={COLLAGE[2].name} className="w-full h-full object-cover hover:scale-110 transition-transform duration-[1500ms]" />
               </div>
             </Reveal>
@@ -112,12 +112,12 @@ export default function BrandIntro() {
               <defs>
                 <path id="seal-circle" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
               </defs>
-              <circle cx="50" cy="50" r="49" fill="#30241F" />
-              <text fill="#C8A974" fontSize="9.5" letterSpacing="3.2" style={{ textTransform: 'uppercase' }}>
+              <circle cx="50" cy="50" r="49" fill="#520e1b" />
+              <text fill="#E3C98F" fontSize="9.5" letterSpacing="3.2" style={{ textTransform: 'uppercase' }}>
                 <textPath href="#seal-circle">Crafted in Surat · Made for royalty ·</textPath>
               </text>
             </svg>
-            <span className="absolute inset-0 flex items-center justify-center font-editorial text-[#C8A974] text-xl">KF</span>
+            <span className="absolute inset-0 flex items-center justify-center font-editorial text-[#E3C98F] text-xl">KF</span>
           </div>
         </div>
       </div>

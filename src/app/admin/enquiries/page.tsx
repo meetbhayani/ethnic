@@ -313,7 +313,7 @@ function EnquiryDrawer({
   }, [onClose]);
 
   const waText = encodeURIComponent(
-    `Hello ${e.contact_person}, this is Khodal Fashion, Surat, regarding your enquiry${e.product_code ? ` for ${e.product_code}` : ''}.`
+    `Hello ${e.contact_person}, this is Reewaj Fabrics, Surat, regarding your enquiry${e.product_code ? ` for ${e.product_code}` : ''}.`
   );
 
   return (
@@ -350,7 +350,7 @@ function EnquiryDrawer({
               <Phone className="h-4 w-4" /> Call
             </a>
             <a
-              href={e.email ? `mailto:${e.email}?subject=${encodeURIComponent('Your enquiry with Khodal Fashion')}` : undefined}
+              href={e.email ? `mailto:${e.email}?subject=${encodeURIComponent('Your enquiry with Reewaj Fabrics')}` : undefined}
               aria-disabled={!e.email}
               className={cx(
                 'flex flex-col items-center gap-1 rounded-md border border-stone-300 px-3 py-2.5 text-xs font-medium',

@@ -101,18 +101,19 @@ export default function Embellishment() {
   });
 
   return (
-    <section className="relative bg-[#1C1714] text-[#FAF8F3] py-20 sm:py-28 overflow-hidden">
-      <div aria-hidden className="absolute inset-0 weave-texture opacity-40" />
+    <section className="relative bg-[#E8DEC8] text-[#30241F] py-20 sm:py-28 overflow-hidden">
+      <div aria-hidden className="absolute inset-0 weave-texture opacity-30" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <Eyebrow light>Embroidery & Production</Eyebrow>
+          <Eyebrow>Embroidery & Production</Eyebrow>
           <SplitWords
             text="The Art of Embellishment."
             accent={['Embellishment.']}
-            className="font-editorial text-4xl sm:text-5xl lg:text-6xl leading-[1.08]"
+            accentClassName="italic font-serif text-[#520e1b]"
+            className="font-editorial text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-[#30241F]"
           />
           <Reveal delay={200}>
-            <p className="mt-5 text-sm sm:text-base text-[#E9DFCF]/75 leading-relaxed">
+            <p className="mt-5 text-sm sm:text-base text-[#30241F]/75 leading-relaxed">
               Five techniques, one standard. Choose a technique to see it up close.
             </p>
           </Reveal>
@@ -120,17 +121,17 @@ export default function Embellishment() {
 
         {/* Technique tabs */}
         <Reveal delay={250} className="mt-10 -mx-4 px-4 overflow-x-auto no-scrollbar">
-          <div role="tablist" aria-label="Embroidery techniques" className="flex gap-2 w-max">
+          <div role="tablist" aria-label="Embroidery techniques" className="flex gap-2.5 w-max">
             {TECHNIQUES.map((tech, i) => (
               <button
                 key={tech.id}
                 role="tab"
                 aria-selected={i === tab}
                 onClick={() => setTab(i)}
-                className={`relative px-5 py-2.5 text-[13px] uppercase tracking-widest font-semibold border transition-all duration-300 ${
+                className={`relative px-5 py-2.5 rounded-full text-[13px] uppercase tracking-widest font-semibold border transition-all duration-300 ${
                   i === tab
-                    ? 'bg-[#C8A974] text-[#1C1714] border-[#C8A974]'
-                    : 'border-[#C8A974]/30 text-[#E9DFCF]/80 hover:border-[#C8A974] hover:text-[#FAF8F3]'
+                    ? 'bg-[#520e1b] text-[#FAF8F3] border-[#520e1b] shadow-sm'
+                    : 'bg-[#FAF6EE]/70 border-[#AD8A53]/35 text-[#30241F]/80 hover:border-[#520e1b] hover:text-[#520e1b]'
                 }`}
               >
                 {tech.name}
@@ -143,16 +144,16 @@ export default function Embellishment() {
           {/* Embroidery hoop */}
           <div className="lg:col-span-6 flex justify-center">
             <div className="relative w-[72vw] max-w-[460px] aspect-square">
-              {/* Outer wooden/gold hoop ring */}
-              <div className="absolute inset-0 rounded-full p-[10px] bg-[conic-gradient(from_0deg,#7A5B2E,#E3C98F,#8C6F4A,#C8A974,#6B4E26,#E3C98F,#7A5B2E)] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.8)]">
-                <div className="relative w-full h-full rounded-full overflow-hidden bg-[#30241F] ring-4 ring-[#1C1714]/40">
+              {/* Outer gold hoop ring */}
+              <div className="absolute inset-0 rounded-full p-[10px] bg-[conic-gradient(from_0deg,#7A5B2E,#E3C98F,#8C6F4A,#C8A974,#6B4E26,#E3C98F,#7A5B2E)] shadow-[0_30px_80px_-20px_rgba(48,36,31,0.3)]">
+                <div className="relative w-full h-full rounded-full overflow-hidden bg-[#30241F] ring-4 ring-[#FAF6EE]/60">
                   <img
                     key={t.id}
                     src={t.fabric.src}
                     alt={`${t.title} embroidery close-up`}
                     className="absolute inset-0 w-full h-full object-cover animate-hoop-in"
                   />
-                  <div className="absolute inset-0 rounded-full shadow-[inset_0_0_60px_rgba(0,0,0,0.65)]" />
+                  <div className="absolute inset-0 rounded-full shadow-[inset_0_0_50px_rgba(0,0,0,0.45)]" />
                 </div>
               </div>
               {/* Hoop screw */}
@@ -162,9 +163,9 @@ export default function Embellishment() {
                 <defs>
                   <path id="hoop-orbit" d="M50 50 m-47 0 a47 47 0 1 1 94 0 a47 47 0 1 1 -94 0" />
                 </defs>
-                <text fill="#C8A974" fontSize="3.2" letterSpacing="1.6" opacity="0.7">
+                <text fill="#520e1b" fontSize="3.2" letterSpacing="1.6" opacity="0.75">
                   <textPath href="#hoop-orbit">
-                    {`${t.title.toUpperCase()} · KHODAL FASHION · SURAT · ${t.title.toUpperCase()} · HANDFINISHED ·`}
+                    {`${t.title.toUpperCase()} · REEWAJ FABRICS · SURAT · ${t.title.toUpperCase()} · HANDFINISHED ·`}
                   </textPath>
                 </text>
               </svg>
@@ -172,28 +173,28 @@ export default function Embellishment() {
           </div>
 
           {/* Technique details */}
-          <div key={t.id} className="lg:col-span-6 animate-fade-up-in">
-            <span className="font-editorial text-[#C8A974] text-sm">
+          <div key={t.id} className="lg:col-span-6 animate-fade-up-in bg-[#FAF6EE]/85 rounded-3xl border border-[#AD8A53]/30 p-7 sm:p-9 shadow-sm">
+            <span className="font-editorial text-[#520e1b] text-sm font-semibold">
               {String(tab + 1).padStart(2, '0')} / {String(TECHNIQUES.length).padStart(2, '0')}
             </span>
-            <h3 className="mt-2 font-editorial text-3xl sm:text-4xl">{t.title}</h3>
-            <p className="mt-4 text-sm sm:text-base text-[#E9DFCF]/80 leading-relaxed">{t.text}</p>
+            <h3 className="mt-2 font-editorial text-3xl sm:text-4xl text-[#30241F]">{t.title}</h3>
+            <p className="mt-4 text-sm sm:text-base text-[#30241F]/80 leading-relaxed">{t.text}</p>
             <ul className="mt-6 space-y-3">
               {t.traits.map((trait, i) => (
                 <li
                   key={trait}
-                  className="flex items-center gap-3 text-sm animate-fade-up-in"
+                  className="flex items-center gap-3 text-sm text-[#30241F] animate-fade-up-in"
                   style={{ animationDelay: `${150 + i * 100}ms` }}
                 >
-                  <span className="w-6 h-px bg-[#C8A974]" />
+                  <span className="w-6 h-px bg-[#520e1b]" />
                   {trait}
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-xs text-[#E9DFCF]/70">Shown: {t.fabric.name}</p>
+            <p className="mt-6 text-xs text-[#30241F]/70">Shown: {t.fabric.name}</p>
             <Link
               href="/craftsmanship"
-              className="group mt-6 inline-flex items-center gap-2 text-[13px] uppercase tracking-widest font-semibold text-[#C8A974] hover:text-[#FAF8F3]"
+              className="group mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#520e1b] hover:bg-[#3B0913] text-[12px] uppercase tracking-widest font-semibold text-[#FAF8F3] transition-colors"
             >
               More on our craft <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
@@ -203,31 +204,31 @@ export default function Embellishment() {
         {/* Machine production timeline */}
         <div ref={timelineRef} className="mt-24 sm:mt-32">
           <Reveal>
-            <h3 className="font-editorial text-2xl sm:text-3xl max-w-xl">
-              From stitch file to finished roll — <span className="italic font-serif text-[#C8A974]">how machine embroidery is made</span>
+            <h3 className="font-editorial text-2xl sm:text-3xl max-w-xl text-[#30241F]">
+              From stitch file to finished roll — <span className="italic font-serif text-[#520e1b]">how machine embroidery is made</span>
             </h3>
           </Reveal>
 
           <div ref={lineRef} className="relative mt-12" style={{ '--fill': '0' } as React.CSSProperties}>
             {/* Desktop horizontal line */}
-            <div className="hidden lg:block absolute top-7 left-0 right-0 h-px bg-[#C8A974]/20">
-              <div className="h-full bg-[#C8A974] origin-left" style={{ transform: 'scaleX(var(--fill))' }} />
+            <div className="hidden lg:block absolute top-7 left-0 right-0 h-px bg-[#520e1b]/20">
+              <div className="h-full bg-[#520e1b] origin-left" style={{ transform: 'scaleX(var(--fill))' }} />
             </div>
             {/* Mobile vertical line */}
-            <div className="lg:hidden absolute left-7 top-0 bottom-0 w-px bg-[#C8A974]/20">
-              <div className="w-full h-full bg-[#C8A974] origin-top" style={{ transform: 'scaleY(var(--fill))' }} />
+            <div className="lg:hidden absolute left-7 top-0 bottom-0 w-px bg-[#520e1b]/20">
+              <div className="w-full h-full bg-[#520e1b] origin-top" style={{ transform: 'scaleY(var(--fill))' }} />
             </div>
 
             <ol className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-6">
               {STEPS.map((s, i) => (
                 <Reveal as="li" key={s.title} delay={i * 120} className="relative flex lg:block gap-5">
-                  <span className="relative z-10 shrink-0 w-14 h-14 rounded-full bg-[#1C1714] border border-[#C8A974] flex items-center justify-center text-[#C8A974] shadow-[0_0_0_6px_#1C1714]">
+                  <span className="relative z-10 shrink-0 w-14 h-14 rounded-full bg-[#FAF6EE] border border-[#520e1b]/60 flex items-center justify-center text-[#520e1b] shadow-[0_0_0_6px_#E8DEC8]">
                     <s.icon className="w-5 h-5" />
                   </span>
                   <div className="lg:mt-6">
-                    <span className="text-[12px] uppercase tracking-widest text-[#C8A974]/70">Step {i + 1}</span>
-                    <h4 className="font-editorial text-lg mt-1">{s.title}</h4>
-                    <p className="mt-2 text-[13px] text-[#E9DFCF]/70 leading-relaxed">{s.text}</p>
+                    <span className="text-[12px] uppercase tracking-widest text-[#520e1b]/75 font-semibold">Step {i + 1}</span>
+                    <h4 className="font-editorial text-lg mt-1 text-[#30241F]">{s.title}</h4>
+                    <p className="mt-2 text-[13px] text-[#30241F]/75 leading-relaxed">{s.text}</p>
                   </div>
                 </Reveal>
               ))}
@@ -235,7 +236,7 @@ export default function Embellishment() {
           </div>
 
           {/* Running-stitch flourish */}
-          <svg aria-hidden viewBox="0 0 800 40" className="mt-16 w-full h-8 text-[#C8A974]/50">
+          <svg aria-hidden viewBox="0 0 800 40" className="mt-16 w-full h-8 text-[#520e1b]/40">
             <path d="M0 20 Q 100 0 200 20 T 400 20 T 600 20 T 800 20" fill="none" stroke="currentColor" strokeWidth="1.5" className="animate-stitch" />
           </svg>
         </div>

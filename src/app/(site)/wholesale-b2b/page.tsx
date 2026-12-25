@@ -117,7 +117,7 @@ export default function WholesaleB2BPage() {
       <div id="swatch-kit" className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-16">
         <div className="lg:col-span-6 space-y-6">
           <h2 className="font-editorial text-3xl sm:text-4xl text-[#30241F]">
-            Request the Khodal Fashion <br />
+            Request the Reewaj Fabrics <br />
             <span className="italic text-[#713B43]">Atelier Swatch Book</span>
           </h2>
           <div className="w-12 h-[2px] bg-[#AD8A53]" />

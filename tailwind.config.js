@@ -8,7 +8,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        khodal: {
+        reewaj: {
           ivory: "#F4EFE6",
           offwhite: "#FAF8F3",
           sandstone: "#C9BBA7",
