@@ -177,8 +177,8 @@ export default function Hero() {
 
           <SplitWords
             as="h1"
-            text="Where Royal Elegance Begins With Fabric."
-            accent={['Elegance']}
+            text="Premium Men's Ethnic Embroidered Fabrics from Surat, India"
+            accent={["Men's", 'Embroidered']}
             accentClassName="italic font-serif font-medium text-[#9E7E4A] lowercase tracking-normal"
             className="font-editorial text-[#520e1b] text-[2.4rem] leading-[1.06] sm:text-[3.1rem] lg:text-[3.35rem] xl:text-[3.85rem] tracking-[0.02em] uppercase"
             stagger={80}

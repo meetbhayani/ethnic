@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Hero from '@/components/home/Hero';
 import BrandIntro from '@/components/home/BrandIntro';
 import Collections from '@/components/home/Collections';
@@ -9,6 +10,22 @@ import AboutBrand from '@/components/home/AboutBrand';
 import Faqs from '@/components/home/Faqs';
 import FinalWhatsApp from '@/components/home/FinalWhatsApp';
 import { ScrollThread } from '@/components/home/motion';
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Reewaj Fabrics | Premium Men's Ethnic Embroidered Fabric Supplier in Surat",
+  },
+  description:
+    'Discover premium men’s ethnic embroidered fabrics at Reewaj Fabrics, Surat. Wholesale Sherwani, Kurta, Jodhpuri and Indo-Western fabrics for designers and manufacturers.',
+  alternates: { canonical: '/' },
+  openGraph: {
+    title: "Reewaj Fabrics | Premium Men's Ethnic Embroidered Fabric Supplier in Surat",
+    description:
+      'Discover premium men’s ethnic embroidered fabrics at Reewaj Fabrics, Surat for wholesale and bulk requirements.',
+    url: '/',
+    type: 'website',
+  },
+};
 
 export default function HomePage() {
   return (

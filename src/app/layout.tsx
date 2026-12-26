@@ -18,11 +18,11 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://reewajfabrics.com
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Reewaj Fabrics | Men’s Ethnic Embroidered Fabrics, Surat',
+    default: "Reewaj Fabrics | Premium Men's Ethnic Embroidered Fabric Supplier in Surat",
     template: '%s | Reewaj Fabrics',
   },
   description:
-    'Surat textile house supplying men’s ethnic embroidered fabrics for Sherwanis, Kurtas, Jodhpuri suits and Indo-Western wear. Wholesale and custom embroidery job-work.',
+    'Discover premium men’s ethnic embroidered fabrics at Reewaj Fabrics, Surat. Wholesale Sherwani, Kurta, Jodhpuri and Indo-Western fabrics for designers and manufacturers.',
   keywords: [
     'mens ethnic fabric',
     'mens embroidered fabric',
@@ -36,20 +36,51 @@ export const metadata: Metadata = {
   authors: [{ name: 'Reewaj Fabrics' }],
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Reewaj Fabrics | Men’s Ethnic Embroidered Fabrics, Surat',
-    description: 'Wholesale men’s ethnic embroidered fabrics & custom embroidery job-work from Surat, Gujarat.',
+    title: "Reewaj Fabrics | Premium Men's Ethnic Embroidered Fabric Supplier in Surat",
+    description: 'Wholesale men’s ethnic embroidered fabrics for Sherwanis, Kurtas, Jodhpuri suits and Indo-Western wear from Surat, Gujarat.',
     url: SITE_URL,
     siteName: 'Reewaj Fabrics',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: '/images/hero-atelier-bg.jpg', alt: 'Reewaj Fabrics embroidered ethnic fabrics in Surat' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Reewaj Fabrics | Men's Ethnic Embroidered Fabrics",
+    description: 'Premium wholesale men’s ethnic embroidered fabrics from Surat, Gujarat.',
+    images: ['/images/hero-atelier-bg.jpg'],
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Reewaj Fabrics',
+    url: SITE_URL,
+    logo: `${SITE_URL}/logo-full.svg`,
+  };
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Reewaj Fabrics',
+    url: SITE_URL,
+  };
+
   return (
     <html lang="en" className={`${cinzel.variable} ${cormorant.variable} ${dmSans.variable}`}>
       {/* Public site chrome lives in (site)/layout.tsx; the admin app has its own layout. */}
-      <body className="min-h-screen font-sans bg-[#FAF8F3] text-[#30241F]">{children}</body>
+      <body className="min-h-screen font-sans bg-[#FAF8F3] text-[#30241F]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, '\\u003c') }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd).replace(/</g, '\\u003c') }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
