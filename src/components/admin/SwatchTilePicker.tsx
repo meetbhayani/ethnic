@@ -254,12 +254,12 @@ export default function SwatchTilePicker({
               'Creating tile…'
             ) : pending ? (
               <>
-                <Sparkles className="h-3.5 w-3.5 text-[#AD8A53]" /> New tile — saved when you save the product.
+                <Sparkles className="h-3.5 w-3.5 text-[#AD8A53]" /> New tile - saved when you save the product.
               </>
             ) : currentTile ? (
               'Current tile.'
             ) : (
-              'No tile yet — one is created automatically from the centre of photo 1 when you save.'
+              'No tile yet - one is created automatically from the centre of photo 1 when you save.'
             )}
           </p>
           {pending && (

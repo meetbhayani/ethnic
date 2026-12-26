@@ -242,7 +242,7 @@ function EnquiriesContent() {
                     <td className="px-4 py-3">
                       <p className="text-stone-700">{ENQUIRY_TYPE_LABELS[r.enquiry_type]}</p>
                       <p className="max-w-[16rem] truncate text-xs text-stone-500">
-                        {[r.product_code, r.quantity].filter(Boolean).join(' • ') || '—'}
+                        {[r.product_code, r.quantity].filter(Boolean).join(' • ') || '-'}
                       </p>
                     </td>
                     <td className="px-4 py-3">
@@ -434,7 +434,7 @@ function Detail({ label, value, mono }: { label: string; value: string | null; m
   return (
     <>
       <dt className="col-span-1 text-stone-500">{label}</dt>
-      <dd className={cx('col-span-2 break-words text-stone-900', mono && 'font-mono text-xs leading-5')}>{value || '—'}</dd>
+      <dd className={cx('col-span-2 break-words text-stone-900', mono && 'font-mono text-xs leading-5')}>{value || '-'}</dd>
     </>
   );
 }

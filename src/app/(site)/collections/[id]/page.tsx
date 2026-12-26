@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   const fabric = await getFabric(params.id);
   if (!fabric) return { title: 'Fabric not found', robots: { index: false } };
 
-  const title = `${fabric.name} (${fabric.code}) — ${fabric.categoryLabel}`;
+  const title = `${fabric.name} (${fabric.code}) - ${fabric.categoryLabel}`;
   const description =
     `${fabric.embroideryTypeLabel} on ${fabric.baseFabric}, ${fabric.width}. MOQ ${fabric.moq}. ` +
     `${fabric.readyStock ? 'Ready stock' : 'Made to order'} in Surat. ${fabric.description}`.slice(0, 300);

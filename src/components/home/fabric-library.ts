@@ -12,7 +12,7 @@ export interface HomeFabric {
   hex: string;
   /** Photo is large enough (≥ 360px wide) for hero / magnifier use. */
   large: boolean;
-  /** Seamless, evenly lit repeat cut from a flat area of the photo — use for garment fills. */
+  /** Seamless, evenly lit repeat cut from a flat area of the photo - use for garment fills. */
   tile: string;
 }
 

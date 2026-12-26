@@ -1,11 +1,11 @@
 -- =============================================================================
--- REEWAJ FABRICS — SUPABASE SCHEMA
+-- REEWAJ FABRICS - SUPABASE SCHEMA
 -- Run once in: Supabase Dashboard → SQL Editor → New query → paste → Run
 -- Safe to re-run: it uses IF NOT EXISTS / OR REPLACE / DROP POLICY IF EXISTS.
 -- =============================================================================
 
 -- -----------------------------------------------------------------------------
--- 1. ADMINS — who is allowed to edit products and read enquiries
+-- 1. ADMINS - who is allowed to edit products and read enquiries
 -- -----------------------------------------------------------------------------
 create table if not exists public.admins (
   user_id    uuid primary key references auth.users (id) on delete cascade,
@@ -27,7 +27,7 @@ as $$
 $$;
 
 -- -----------------------------------------------------------------------------
--- 2. FABRICS — the product catalogue (mirrors FabricItem in src/types)
+-- 2. FABRICS - the product catalogue (mirrors FabricItem in src/types)
 -- -----------------------------------------------------------------------------
 create table if not exists public.fabrics (
   id                    text primary key,                 -- e.g. 'kf-901' (used in URLs)
@@ -90,7 +90,7 @@ create policy "Admins can delete fabrics"
   using (public.is_admin());
 
 -- -----------------------------------------------------------------------------
--- 3. ENQUIRIES — every form submission from the website
+-- 3. ENQUIRIES - every form submission from the website
 --    Inserts come ONLY from our Next.js API route using the secret key
 --    (which bypasses RLS), so visitors can never read or spam the table directly.
 -- -----------------------------------------------------------------------------
@@ -150,7 +150,7 @@ create trigger fabrics_set_updated_at
   for each row execute function public.set_updated_at();
 
 -- -----------------------------------------------------------------------------
--- 5. STORAGE — public bucket for fabric photos (admins upload, everyone views)
+-- 5. STORAGE - public bucket for fabric photos (admins upload, everyone views)
 -- -----------------------------------------------------------------------------
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('fabric-images', 'fabric-images', true, 5242880,  -- 5 MB per file
@@ -185,7 +185,7 @@ create policy "Admins can delete fabric images"
   using (bucket_id = 'fabric-images' and public.is_admin());
 
 -- -----------------------------------------------------------------------------
--- 6. KEEP-ALIVE — tiny function a daily cron can call so the free project
+-- 6. KEEP-ALIVE - tiny function a daily cron can call so the free project
 --    is never paused for inactivity.
 -- -----------------------------------------------------------------------------
 create or replace function public.keep_alive()

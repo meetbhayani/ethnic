@@ -161,7 +161,7 @@ export default function Collections() {
                 >
                   <img
                     src={c.fabric.src}
-                    alt={`${c.title} — ${c.fabric.technique}`}
+                    alt={`${c.title} - ${c.fabric.technique}`}
                     draggable={false}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110 group-hover:rotate-1"
                   />

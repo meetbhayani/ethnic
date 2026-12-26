@@ -459,7 +459,7 @@ function TechniqueDrawer({
             />
           </div>
 
-          <Field label="Title" required hint="The technique, e.g. “Zari & Dabka Embroidery”">
+          <Field label="Title" required hint="The technique, e.g. “Zari &  Embroidery”">
             <input value={draft.title} onChange={(e) => set('title', e.target.value)} className={inputCls} />
           </Field>
           <Field label="Subtitle" hint="One short line shown above the title (optional)">

@@ -312,7 +312,7 @@ export default function ProductsPage() {
                         onChange={(v) => patch(r, { is_published: v }, `${r.code} is now ${v ? 'visible' : 'hidden'} on the website.`)}
                       />
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-xs text-stone-500">{r.updated_at ? timeAgo(r.updated_at) : '—'}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-xs text-stone-500">{r.updated_at ? timeAgo(r.updated_at) : '-'}</td>
                     <td className="px-4 py-3">
                       <div className="flex justify-end gap-1">
                         <a

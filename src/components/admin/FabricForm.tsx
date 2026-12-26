@@ -362,7 +362,7 @@ export default function FabricForm({ initial }: { initial: AdminFabric | null })
               <Field label="Description" className="sm:col-span-2">
                 <textarea rows={4} value={form.description} onChange={(e) => set('description', e.target.value)} className={inputCls} />
               </Field>
-              <Field label="Craft story" hint="Optional — shown on the product page." className="sm:col-span-2">
+              <Field label="Craft story" hint="Optional - shown on the product page." className="sm:col-span-2">
                 <textarea rows={2} value={form.artisanStory} onChange={(e) => set('artisanStory', e.target.value)} className={inputCls} />
               </Field>
             </div>

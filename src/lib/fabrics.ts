@@ -74,7 +74,7 @@ export function productPhotos(f: FabricItem): ProductPhoto[] {
 }
 
 export const EMBROIDERY_LABELS: Record<FabricItem['embroideryType'], string> = {
-  zari: 'Antique Zari & Dabka',
+  zari: 'Antique Zari',
   bead: 'Cutdana & Beadwork',
   cutdana: 'Japanese Cutdana',
   thread: 'Resham Silk Thread',
@@ -120,9 +120,9 @@ export interface FabricRow {
   backside_image: string;
   styled_model_image: string;
   images: string[];
-  /** Added by migrations/20261126_exclusive.sql — may be absent on older databases. */
+  /** Added by migrations/20261126_exclusive.sql - may be absent on older databases. */
   is_exclusive?: boolean;
-  /** Added by migrations/20261125_swatch_tile.sql — may be absent on older databases. */
+  /** Added by migrations/20261125_swatch_tile.sql - may be absent on older databases. */
   swatch_tile?: string;
   available_colors: { name: string; hex: string }[];
   is_published: boolean;

@@ -187,7 +187,7 @@ export default function Hero() {
           <Reveal delay={220}>
             <p className="mt-5 text-[14px] sm:text-[15.5px] text-[#30241F]/80 leading-[1.7] max-w-[490px] font-sans">
               Surat’s finest embroidered fabrics brought to life. From intricate beaded Kurtas and
-              contemporary Indo-Western wear to ceremonial Sherwanis — engineered for couturiers,
+              contemporary Indo-Western wear to ceremonial Sherwanis - engineered for couturiers,
               luxury boutiques, and designers who refuse the ordinary.
             </p>
           </Reveal>

@@ -34,7 +34,7 @@ function CollectionsContent() {
 
   const workTypes = [
     { id: 'all', label: 'All Embroidery' },
-    { id: 'zari', label: 'Antique Zari & Dabka' },
+    { id: 'zari', label: 'Antique Zari' },
     { id: 'bead', label: 'Cutdana & Beadwork' },
     { id: 'thread', label: 'Resham Silk Thread' },
     { id: 'sequin', label: 'Micro-Sequin Geometry' },

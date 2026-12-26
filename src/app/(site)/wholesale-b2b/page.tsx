@@ -1,21 +1,17 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import {
   Building2,
   Users,
   CheckCircle2,
-  Package,
   Layers,
-  ArrowRight,
   Send,
 } from 'lucide-react';
 import { useEnquiry } from '@/context/EnquiryContext';
-import WhatsAppIcon from '@/components/WhatsAppIcon';
 
 export default function WholesaleB2BPage() {
-  const { submitEnquiry, generateWhatsAppUrl, openEnquiryModal } = useEnquiry();
+  const { submitEnquiry } = useEnquiry();
 
   const [businessName, setBusinessName] = useState('');
   const [buyerType, setBuyerType] = useState('Sherwani Manufacturer');
@@ -41,7 +37,7 @@ export default function WholesaleB2BPage() {
       phone,
       email: '',
       productCode: `B2B Wholesale Application (${buyerType})`,
-      productName: 'Wholesale Swatch Kit & Volume Pricing',
+      productName: 'Wholesale Volume Pricing',
       quantity,
       enquiryType: 'wholesale-b2b',
       notes: [city && `City: ${city}`, `Buyer type: ${buyerType}`, notes].filter(Boolean).join('\n'),
@@ -53,15 +49,6 @@ export default function WholesaleB2BPage() {
       setFormError(result.error);
     }
   };
-
-  const directWhatsAppLink = generateWhatsAppUrl({
-    productCode: 'B2B-WHOLESALE',
-    productName: buyerType,
-    quantity,
-    customNote: `Wholesale B2B enquiry from ${businessName} in ${city}. Looking for sample swatches and volume pricing.`,
-    sourcePage: 'Wholesale B2B Landing Page',
-  });
-
   return (
     <div className="bg-[#FAF8F3] text-[#30241F] py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Editorial Header */}
@@ -70,7 +57,7 @@ export default function WholesaleB2BPage() {
           Commercial Procurement Portal
         </span>
         <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl text-[#30241F] mb-4">
-          Wholesale & B2B Partnerships
+          Wholesale & B2B Solutions
         </h1>
         <p className="text-xs sm:text-sm md:text-base text-[#30241F]/80 font-sans max-w-3xl leading-relaxed">
           Dedicated procurement desk for men&apos;s ethnic wear retailers, Sherwani manufacturers, boutique couturiers, and garment exporters seeking direct mill-gate pricing and dependable production runs.
@@ -96,9 +83,6 @@ export default function WholesaleB2BPage() {
           <p className="text-xs text-[#30241F]/80 font-sans leading-relaxed">
             Order flexible trial lengths (from 20 metres) for bespoke bridal groom capsules, festive Sangeet lookbooks, and luxury pop-up exhibits.
           </p>
-          <span className="text-[12px] text-[#713B43] uppercase tracking-wider font-semibold block pt-2">
-            Swatch Kits Available
-          </span>
         </div>
 
         <div className="bg-[#F4EFE6] border border-[#AD8A53]/30 p-6 space-y-3">
@@ -113,53 +97,9 @@ export default function WholesaleB2BPage() {
         </div>
       </div>
 
-      {/* Swatch Kit Showcase & B2B Inquiry Form */}
-      <div id="swatch-kit" className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-16">
-        <div className="lg:col-span-6 space-y-6">
-          <h2 className="font-editorial text-3xl sm:text-4xl text-[#30241F]">
-            Request the Reewaj Fabrics <br />
-            <span className="italic text-[#713B43]">Atelier Swatch Book</span>
-          </h2>
-          <div className="w-12 h-[2px] bg-[#AD8A53]" />
-
-          <p className="text-xs sm:text-sm text-[#30241F]/80 font-sans leading-relaxed">
-            We provide physical swatch folders featuring actual 6&quot;x6&quot; cuttings of our running Sherwani fabrics, cutdana beads, and resham threadwork directly to verified commercial buyers across India.
-          </p>
-
-          <div className="space-y-3 font-sans text-xs text-[#30241F]">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#AD8A53]" />
-              <span>Includes 15+ running high-demand men&apos;s ethnic fabric swatches</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#AD8A53]" />
-              <span>Complete technical spec sheet (GSM, width, base fabric composition)</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#AD8A53]" />
-              <span>Official commercial price list and tier volume structures</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#AD8A53]" />
-              <span>Dispatched via express courier from Surat</span>
-            </div>
-          </div>
-
-          <div className="pt-4">
-            <a
-              href={directWhatsAppLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#AD8A53] hover:bg-[#91703E] text-[#FAF8F3] text-xs uppercase tracking-widest font-semibold transition-colors shadow"
-            >
-              <WhatsAppIcon className="w-4 h-4" />
-              <span>Direct WhatsApp Desk</span>
-            </a>
-          </div>
-        </div>
-
+      <div className="grid grid-cols-1 gap-12 items-start mb-16">
         {/* B2B Onboarding Form */}
-        <div className="lg:col-span-6 bg-[#FAF8F3] border-2 border-[#AD8A53]/35 p-6 sm:p-8 shadow-xl">
+        <div className="max-w-3xl mx-auto w-full bg-[#FAF8F3] border-2 border-[#AD8A53]/35 p-6 sm:p-8 shadow-xl">
           <span className="text-[12px] uppercase tracking-ultra text-[#AD8A53] font-semibold block mb-1">
             Buyer Registration
           </span>
@@ -172,7 +112,7 @@ export default function WholesaleB2BPage() {
               <CheckCircle2 className="w-14 h-14 text-emerald-600 mx-auto" />
               <h3 className="font-editorial text-2xl text-[#30241F]">Application Received</h3>
               <p className="text-xs text-[#30241F]/80 max-w-md mx-auto leading-relaxed font-sans">
-                Thank you, {contactPerson}. Your wholesale inquiry for {businessName} has been received. Our Surat commercial desk will verify the details and dispatch our wholesale catalogue and swatch kit.
+                Thank you, {contactPerson}. Your wholesale inquiry for {businessName} has been received. Our Surat commercial desk will verify the details and contact you.
               </p>
               <div className="pt-4">
                 <button
@@ -278,11 +218,11 @@ export default function WholesaleB2BPage() {
 
               <div>
                 <label className="block text-[13px] uppercase tracking-wider text-[#30241F] font-semibold mb-1">
-                  Specific Designs / Swatch Requests:
+                  Specific Designs / Requirements:
                 </label>
                 <textarea
                   rows={3}
-                  placeholder="Mention if you need sample cuts of particular design codes or custom embroidery execution."
+                  placeholder="Mention design codes or custom embroidery requirements."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   className="w-full bg-[#F4EFE6] border border-[#AD8A53]/40 px-3 py-2 text-xs text-[#30241F] focus:outline-none focus:border-[#AD8A53]"

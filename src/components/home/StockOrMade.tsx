@@ -24,9 +24,9 @@ const MODES = {
   custom: {
     label: 'Made to Order',
     headline: 'Your design. Our machines.',
-    text: 'Your colours, your base fabric, your motif — or a catalogue design re-worked for your label. Sample first, then production.',
+    text: 'Your colours, your base fabric, your motif - or a catalogue design re-worked for your label. Sample first, then production.',
     facts: [
-      { icon: Ruler, k: 'Minimum order', v: '100–150 m per design' },
+      { icon: Ruler, k: 'Minimum order', v: '200-250 m per design' },
       { icon: Clock, k: 'Lead time', v: '10–25 business days' },
       { icon: Palette, k: 'Customise', v: 'Colour, base, motif, placement' },
     ],
@@ -40,7 +40,7 @@ type Mode = keyof typeof MODES;
 
 export default function StockOrMade() {
   const [mode, setMode] = useState<Mode>('ready');
-  const { generateWhatsAppUrl } = useEnquiry();
+  const { generateWhatsAppUrl, openMadeToOrderModal } = useEnquiry();
   const { live, list, take, pick } = useHomeFabrics();
   const m = MODES[mode];
   // Ready Stock shows products marked ready stock; Made to Order shows the others (Admin → Products).
@@ -92,36 +92,67 @@ export default function StockOrMade() {
           {/* Fanned fabric stack */}
           <div className="lg:col-span-6 order-2 lg:order-1">
             <div className="relative h-[360px] sm:h-[440px] flex items-center justify-center">
-              {images.map((f, i) => {
-                const rot = [-10, 4, 14][i];
-                const x = [-30, 0, 30][i];
-                return (
-                  <div
-                    key={`${mode}-${f.id}`}
-                    className="absolute w-[52%] sm:w-[46%] aspect-[3/4] hover:!z-10"
-                    style={{ transform: `translateX(${x}%) rotate(${rot}deg)`, zIndex: i }}
-                  >
-                    <div
-                      className="w-full h-full rounded-2xl border-[6px] border-[#FAF6EE] shadow-2xl overflow-hidden animate-fade-up-in"
-                      style={{ animationDelay: `${i * 120}ms` }}
-                    >
-                      <img
-                        src={f.src}
-                        alt={f.name}
-                        className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
-                      />
-                    </div>
+              {mode === 'custom' ? (
+                <div className="w-full max-w-[520px] animate-fade-up-in">
+                  <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch gap-3">
+                    {[
+                      { number: '01', title: 'Brief', text: 'Share your design, base fabric and requirements.' },
+                      { number: '02', title: 'Sample approval', text: 'Review the strike-off and approve the finish.' },
+                      { number: '03', title: 'Production', text: 'Digitising, bulk embroidery and final dispatch.' },
+                    ].map((step, i) => (
+                      <React.Fragment key={step.title}>
+                        {i > 0 && (
+                          <div className="hidden sm:flex items-center text-[#AD8A53]" aria-hidden="true">
+                            <ArrowUpRight className="w-5 h-5" />
+                          </div>
+                        )}
+                        <div className="relative rounded-2xl border border-[#AD8A53]/35 bg-[#FAF6EE]/90 p-5 shadow-[0_18px_50px_-30px_rgba(48,36,31,0.55)]">
+                          <span className="font-editorial text-sm text-[#520e1b]">{step.number}</span>
+                          <h4 className="mt-3 font-editorial text-xl text-[#30241F]">{step.title}</h4>
+                          <p className="mt-2 text-[13px] leading-relaxed text-[#30241F]/70">{step.text}</p>
+                        </div>
+                      </React.Fragment>
+                    ))}
                   </div>
-                );
-              })}
-              <span
-                key={mode}
-                className={`absolute top-2 right-2 sm:right-8 z-20 px-4 py-2 rounded-full text-[12px] uppercase tracking-widest font-semibold shadow-lg animate-fade-up-in ${
-                  mode === 'ready' ? 'bg-emerald-700 text-white' : 'bg-[#520e1b] text-[#FAF8F3]'
-                }`}
-              >
-                {mode === 'ready' ? '● In stock' : '✦ Custom'}
-              </span>
+                  <div className="mt-5 flex items-center justify-center gap-3 text-[#520e1b]">
+                    <span className="h-px w-16 bg-[#AD8A53]/50" />
+                    <Wand2 className="w-5 h-5" />
+                    <span className="text-[11px] uppercase tracking-[0.22em] font-semibold">Custom development</span>
+                    <span className="h-px w-16 bg-[#AD8A53]/50" />
+                  </div>
+                </div>
+              ) : (
+                <>
+                  {images.map((f, i) => {
+                    const rot = [-10, 4, 14][i];
+                    const x = [-30, 0, 30][i];
+                    return (
+                      <div
+                        key={`${mode}-${f.id}`}
+                        className="absolute w-[52%] sm:w-[46%] aspect-[3/4] hover:!z-10"
+                        style={{ transform: `translateX(${x}%) rotate(${rot}deg)`, zIndex: i }}
+                      >
+                        <div
+                          className="w-full h-full rounded-2xl border-[6px] border-[#FAF6EE] shadow-2xl overflow-hidden animate-fade-up-in"
+                          style={{ animationDelay: `${i * 120}ms` }}
+                        >
+                          <img
+                            src={f.src}
+                            alt={f.name}
+                            className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                  <span
+                    key={mode}
+                    className="absolute top-2 right-2 sm:right-8 z-20 px-4 py-2 rounded-full text-[12px] uppercase tracking-widest font-semibold shadow-lg animate-fade-up-in bg-emerald-700 text-white"
+                  >
+                    ● In stock
+                  </span>
+                </>
+              )}
             </div>
           </div>
 
@@ -169,17 +200,24 @@ export default function StockOrMade() {
                 <WhatsAppIcon className="w-4 h-4" />
                 {mode === 'ready' ? 'Check availability' : 'Discuss a custom design'}
               </a>
-              <a
-                href={mode === 'ready' ? '/collections' : '/wholesale-b2b'}
+              {mode === 'custom' ? (
+                <button
+                  type="button"
+                  onClick={openMadeToOrderModal}
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-[#AD8A53] bg-[#FAF6EE]/70 text-[#30241F] hover:bg-[#FAF6EE] text-[13px] uppercase tracking-widest font-semibold transition-colors"
+                >
+                  <Wand2 className="w-4 h-4 text-[#AD8A53]" /> Custom order details
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              ) : (
+                <a
+                href="/collections"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-[#AD8A53] bg-[#FAF6EE]/70 text-[#30241F] hover:bg-[#FAF6EE] text-[13px] uppercase tracking-widest font-semibold transition-colors"
-              >
-                {mode === 'ready' ? 'Browse catalogue' : (
-                  <>
-                    <Wand2 className="w-4 h-4 text-[#AD8A53]" /> Custom order details
-                  </>
-                )}
+                >
+                Browse catalogue
                 <ArrowUpRight className="w-4 h-4" />
-              </a>
+                </a>
+              )}
             </div>
           </div>
         </div>

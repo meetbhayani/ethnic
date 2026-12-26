@@ -196,7 +196,7 @@ export default function Footer() {
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-[#AD8A53] shrink-0 mt-0.5" />
                 <span>
-                  Reewaj Fabrics, Ring Road Textile Market Zone, Surat, Gujarat — 395002, India
+                  Reewaj Fabrics, Ring Road Textile Market Zone, Surat, Gujarat - 395002, India
                 </span>
               </div>
               <div className="flex items-center gap-2">

@@ -6,7 +6,7 @@
 /out/
 /build
 
-# environment / secrets — NEVER commit
+# environment / secrets - NEVER commit
 .env
 .env*.local
 

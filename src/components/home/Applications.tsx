@@ -95,7 +95,7 @@ export default function Applications() {
             ))}
           </div>
           <p key={fabric.id} className="mt-3 text-xs text-[#30241F]/75 animate-fade-up-in">
-            Now draping: <span className="font-semibold text-[#713B43]">{fabric.name}</span> — {fabric.technique}
+            Now draping: <span className="font-semibold text-[#713B43]">{fabric.name}</span> - {fabric.technique}
           </p>
         </Reveal>
 

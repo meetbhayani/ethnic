@@ -29,7 +29,7 @@ export default function Faqs() {
           />
           <Reveal delay={200}>
             <p className="mt-5 text-sm text-[#30241F]/70 leading-relaxed">
-              Orders, pricing, samples and dispatch — the essentials for trade buyers.
+              Orders, pricing, samples and dispatch - the essentials for trade buyers.
             </p>
           </Reveal>
           <Reveal delay={300} variant="unfurl" className="hidden lg:block mt-8">

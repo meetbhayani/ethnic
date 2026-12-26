@@ -23,7 +23,7 @@ export default function AboutPage() {
           <span className="italic font-serif text-[#713B43]">Royal Men&apos;s Ethnic Textiles</span>
         </h1>
         <p className="text-xs sm:text-sm md:text-base text-[#30241F]/80 font-sans max-w-3xl leading-relaxed">
-          Rooted in Surat, Gujarat—the undisputed textile capital of India—Reewaj Fabrics was established with a focused purpose: to provide unstitched embroidered fabrics of sovereign royal stature to menswear couturiers, Sherwani manufacturers, and luxury ethnic retailers.
+          Rooted in Surat, Gujarat-the undisputed textile capital of India-Reewaj Fabrics was established with a focused purpose: to provide unstitched embroidered fabrics of sovereign royal stature to menswear couturiers, Sherwani manufacturers, and luxury ethnic retailers.
         </p>
       </div>
 

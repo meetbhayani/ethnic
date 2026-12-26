@@ -87,7 +87,7 @@ export default function ContactPage() {
                 <div>
                   <strong className="block text-[#30241F] font-semibold">Registered Facility:</strong>
                   <span className="text-[#30241F]/80">
-                    Reewaj Fabrics, Ring Road Textile Market Zone, Surat, Gujarat — 395002, India
+                    Reewaj Fabrics, Ring Road Textile Market Zone, Surat, Gujarat - 395002, India
                   </span>
                 </div>
               </div>

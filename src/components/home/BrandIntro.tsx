@@ -54,21 +54,21 @@ export default function BrandIntro() {
           <Reveal delay={200}>
             <p className="mt-7 text-sm sm:text-base text-[#30241F]/80 leading-relaxed">
               From the textile lanes of Surat, <strong className="font-semibold text-[#30241F]">Reewaj Fabrics</strong>{' '}
-              creates embroidered fabrics for the most important moments in a man’s wardrobe — the wedding Sherwani,
+              creates embroidered fabrics for the most important moments in a man’s wardrobe - the wedding Sherwani,
               the reception Jodhpuri, the festive Kurta.
             </p>
           </Reveal>
           <Reveal delay={320}>
             <p className="mt-4 text-sm sm:text-base text-[#30241F]/80 leading-relaxed">
               We don’t sell finished garments. Our canvas is the unstitched fabric: zari that holds its lustre, sequins
-              that catch candlelight, pearls set row by row — built to survive cutting, tailoring and a lifetime of
+              that catch candlelight, pearls set row by row - built to survive cutting, tailoring and a lifetime of
               celebration.
             </p>
           </Reveal>
 
           <Reveal delay={440} className="mt-10 grid grid-cols-3 gap-4 border-t border-[#AD8A53]/25 pt-6">
             <div>
-              <Counter to={2500} suffix="+" className="font-editorial text-3xl sm:text-4xl text-[#520e1b]" />
+              <Counter to={250} suffix="+" className="font-editorial text-3xl sm:text-4xl text-[#520e1b]" />
               <p className="text-[12px] sm:text-[13px] uppercase tracking-widest text-[#30241F]/75 mt-1">Curated designs</p>
             </div>
             <div>
@@ -113,11 +113,11 @@ export default function BrandIntro() {
                 <path id="seal-circle" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
               </defs>
               <circle cx="50" cy="50" r="49" fill="#520e1b" />
-              <text fill="#E3C98F" fontSize="9.5" letterSpacing="3.2" style={{ textTransform: 'uppercase' }}>
-                <textPath href="#seal-circle">Crafted in Surat · Made for royalty ·</textPath>
+              <text fill="#E3C98F" fontSize="8.5" letterSpacing="2" style={{ textTransform: 'uppercase' }}>
+                <textPath href="#seal-circle" startOffset="50%" textAnchor="middle">Crafted in Surat · Made for royalty ·</textPath>
               </text>
             </svg>
-            <span className="absolute inset-0 flex items-center justify-center font-editorial text-[#E3C98F] text-xl">KF</span>
+            <span className="absolute inset-0 flex items-center justify-center font-editorial text-[#E3C98F] text-xl">RF</span>
           </div>
         </div>
       </div>

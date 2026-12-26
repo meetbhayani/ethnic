@@ -6,10 +6,10 @@
 -- Run once in Supabase: Dashboard → SQL Editor → paste → Run. Safe to re-run.
 
 -- ---------------------------------------------------------------------------
--- 1. SITE IMAGES — one row per replaced spot; a missing row means "use the default"
+-- 1. SITE IMAGES - one row per replaced spot; a missing row means "use the default"
 -- ---------------------------------------------------------------------------
 create table if not exists public.site_images (
-  key         text primary key,                 -- e.g. 'about.hero', 'craft.zari-dabka'
+  key         text primary key,                 -- e.g. 'about.hero', 'craft.zari'
   url         text not null,
   updated_at  timestamptz not null default now()
 );

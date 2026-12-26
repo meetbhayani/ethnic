@@ -75,7 +75,7 @@ export default function SettingsPage() {
         <Card>
           <CardHeader title="Site configuration" description="Set in environment variables (.env.local locally, Vercel → Settings → Environment Variables in production)." />
           <dl className="divide-y divide-stone-100 text-sm">
-            <ConfigRow label="WhatsApp number" value={whatsapp || 'Not set — using placeholder number!'} warn={!whatsapp} envName="NEXT_PUBLIC_WHATSAPP_NUMBER" />
+            <ConfigRow label="WhatsApp number" value={whatsapp || 'Not set - using placeholder number!'} warn={!whatsapp} envName="NEXT_PUBLIC_WHATSAPP_NUMBER" />
             <ConfigRow label="Database" value={projectRef ? `Supabase project ${projectRef}` : 'Not configured'} warn={!projectRef} envName="NEXT_PUBLIC_SUPABASE_URL" />
             <ConfigRow
               label="Enquiry email alerts"

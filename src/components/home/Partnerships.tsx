@@ -32,7 +32,7 @@ const PARTNERS = [
   {
     icon: PencilRuler,
     who: 'Designers',
-    line: 'Bring us a sketch — we digitise, sample and produce it for your label.',
+    line: 'Bring us a sketch - we digitise, sample and produce it for your label.',
     perks: ['Custom embroidery job-work', 'Colour & base of your choice', 'Strike-off before bulk'],
     fallbackId: 'teal-floral-applique',
   },
@@ -64,7 +64,7 @@ export default function Partnerships() {
           </div>
           <Reveal delay={200} className="lg:col-span-5">
             <p className="text-sm sm:text-base text-[#30241F]/75 leading-relaxed">
-              Retailers, wholesalers, boutiques and designers — we work B2B only, with pricing and service shaped
+              Retailers, wholesalers, boutiques and designers - we work B2B only, with pricing and service shaped
               around how you sell.
             </p>
           </Reveal>
@@ -112,7 +112,7 @@ export default function Partnerships() {
                   </ul>
                   <a
                     href={generateWhatsAppUrl({
-                      sourcePage: `Home Partnerships — ${p.who}`,
+                      sourcePage: `Home Partnerships - ${p.who}`,
                       customNote: `Hello Reewaj Fabrics, we are a ${p.who.toLowerCase().replace(/s$/, '')} and would like to discuss a business partnership for men’s ethnic fabrics.`,
                     })}
                     target="_blank"

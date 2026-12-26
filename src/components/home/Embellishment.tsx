@@ -9,13 +9,22 @@ import { Eyebrow, Reveal, SplitWords, useScrollProgress } from './motion';
 
 const TECHNIQUES = [
   {
-    id: 'zari',
-    name: 'Zari',
-    fallbackId: 'purple-zari-vine',
-    types: ['zari'] as FabricItem['embroideryType'][],
-    title: 'Zari & Dabka',
-    text: 'Metallic threads laid in vines, florals and borders. Zari brings the warm, antique lustre that defines royal menswear, and holds its shine through tailoring and pressing.',
-    traits: ['Antique & bright gold tones', 'Flexible for structured garments', 'Ideal for Sherwani & Jodhpuri'],
+    id: 'pearl',
+    name: 'Bead',
+    fallbackId: 'ivory-pearl-floral',
+    types: ['bead', 'cutdana'] as FabricItem['embroideryType'][],
+    title: 'Bead & Cutdana',
+    text: 'Pearls and cutdana outline motifs with a raised, jewel-like finish. Ends are secured and checked by hand so nothing loosens when the fabric is cut and stitched.',
+    traits: ['Raised, dimensional surface', 'Hand-secured thread ends', 'Bridal-grade richness'],
+  },
+  {
+    id: 'cording',
+    name: 'Cording',
+    fallbackId: 'gold-pearl-geometric',
+    types: ['multi', 'zari'] as FabricItem['embroideryType'][],
+    title: 'Cording',
+    text: 'Raised cord, dabka and bullion lines add sculpted contours to motifs and borders. Carefully stitched and finished, cording creates defined outlines and dimensional relief across royal menswear fabrics.',
+    traits: ['Raised outlined motifs', 'Bullion, dabka and cord textures', 'Defined borders and sculpted panels'],
   },
   {
     id: 'sequin',
@@ -27,13 +36,13 @@ const TECHNIQUES = [
     traits: ['Uniform spacing by machine', 'Lattice, buti and all-over layouts', 'Evening & reception wear'],
   },
   {
-    id: 'pearl',
-    name: 'Pearl & Bead',
-    fallbackId: 'ivory-pearl-floral',
-    types: ['bead', 'cutdana'] as FabricItem['embroideryType'][],
-    title: 'Pearl, Bead & Cutdana',
-    text: 'Pearls and cutdana outline motifs with a raised, jewel-like finish. Ends are secured and checked by hand so nothing loosens when the fabric is cut and stitched.',
-    traits: ['Raised, dimensional surface', 'Hand-secured thread ends', 'Bridal-grade richness'],
+    id: 'zari',
+    name: 'Zari',
+    fallbackId: 'purple-zari-vine',
+    types: ['zari'] as FabricItem['embroideryType'][],
+    title: 'Zari',
+    text: 'Metallic threads laid in vines, florals and borders. Zari brings the warm, antique lustre that defines royal menswear, and holds its shine through tailoring and pressing.',
+    traits: ['Antique & bright gold tones', 'Flexible for structured garments', 'Ideal for Sherwani & Jodhpuri'],
   },
   {
     id: 'resham',
@@ -41,17 +50,8 @@ const TECHNIQUES = [
     fallbackId: 'ivory-multicolour-sequin',
     types: ['thread'] as FabricItem['embroideryType'][],
     title: 'Resham Threadwork',
-    text: 'Fine silk-finish threads in many shades build up florals and jaals with a painterly, hand-drawn feel — rich in colour, soft to the touch, and light enough for Kurtas.',
+    text: 'Fine silk-finish threads in many shades build up florals and jaals with a painterly, hand-drawn feel - rich in colour, soft to the touch, and light enough for Kurtas.',
     traits: ['Multi-shade colour blending', 'Soft hand-feel', 'Festive Kurtas & jackets'],
-  },
-  {
-    id: 'applique',
-    name: 'Appliqué',
-    fallbackId: 'teal-floral-applique',
-    types: ['multi'] as FabricItem['embroideryType'][],
-    title: 'Appliqué & Cut-Work',
-    text: 'Fabric shapes are layered and outlined with zari and sequins for bold, sculpted motifs. A contemporary technique made for Indo-Western silhouettes.',
-    traits: ['Layered, dimensional motifs', 'Tone-on-tone or contrast', 'Modern Indo-Western looks'],
   },
 ];
 
@@ -59,7 +59,7 @@ const STEPS = [
   {
     icon: PenTool,
     title: 'Design & Digitising',
-    text: 'Artwork is converted into a stitch file — every needle point, colour change and sequin drop is mapped digitally.',
+    text: 'Artwork is converted into a stitch file - every needle point, colour change and sequin drop is mapped digitally.',
   },
   {
     icon: Layers,
@@ -74,7 +74,7 @@ const STEPS = [
   {
     icon: Scissors,
     title: 'Hand Finishing',
-    text: 'Artisans trim jump threads, secure bead and pearl ends, and clean the reverse — the human touch machines can’t replace.',
+    text: 'Artisans trim jump threads, secure bead and pearl ends, and clean the reverse - the human touch machines can’t replace.',
   },
   {
     icon: ShieldCheck,
@@ -205,7 +205,7 @@ export default function Embellishment() {
         <div ref={timelineRef} className="mt-24 sm:mt-32">
           <Reveal>
             <h3 className="font-editorial text-2xl sm:text-3xl max-w-xl text-[#30241F]">
-              From stitch file to finished roll — <span className="italic font-serif text-[#520e1b]">how machine embroidery is made</span>
+              From stitch file to finished roll - <span className="italic font-serif text-[#520e1b]">how machine embroidery is made</span>
             </h3>
           </Reveal>
 

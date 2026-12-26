@@ -12,9 +12,13 @@ interface EnquiryModalData {
   defaultQty?: string;
 }
 
+interface MadeToOrderModalData {
+  isOpen: boolean;
+}
+
 export type EnquirySubmission = Omit<CustomerEnquiry, 'id' | 'timestamp' | 'status'> & {
   sourcePage?: string;
-  /** Honeypot field — must stay empty for real users. */
+  /** Honeypot field - must stay empty for real users. */
   website?: string;
 };
 
@@ -27,6 +31,9 @@ interface EnquiryContextType {
   modalData: EnquiryModalData;
   openEnquiryModal: (fabric?: FabricItem, defaultQty?: string) => void;
   closeEnquiryModal: () => void;
+  madeToOrderModalData: MadeToOrderModalData;
+  openMadeToOrderModal: () => void;
+  closeMadeToOrderModal: () => void;
   submitEnquiry: (enquiry: EnquirySubmission) => Promise<SubmitResult>;
   generateWhatsAppUrl: (data: {
     productCode?: string;
@@ -62,6 +69,9 @@ export function EnquiryProvider({
     isOpen: false,
     fabric: undefined,
     defaultQty: '25 Metres',
+  });
+  const [madeToOrderModalData, setMadeToOrderModalData] = useState<MadeToOrderModalData>({
+    isOpen: false,
   });
 
   const refreshFabrics = useCallback(async () => {
@@ -103,6 +113,8 @@ export function EnquiryProvider({
   const closeEnquiryModal = useCallback(() => {
     setModalData({ isOpen: false, fabric: undefined });
   }, []);
+  const openMadeToOrderModal = useCallback(() => setMadeToOrderModalData({ isOpen: true }), []);
+  const closeMadeToOrderModal = useCallback(() => setMadeToOrderModalData({ isOpen: false }), []);
 
   // Sends the enquiry to our server, which stores it in Supabase and emails an alert.
   const submitEnquiry = async (enquiryData: EnquirySubmission): Promise<SubmitResult> => {
@@ -124,7 +136,7 @@ export function EnquiryProvider({
     } catch {
       return {
         ok: false,
-        error: 'Network error — please check your connection and try again, or contact us on WhatsApp.',
+        error: 'Network error - please check your connection and try again, or contact us on WhatsApp.',
       };
     }
   };
@@ -143,7 +155,7 @@ export function EnquiryProvider({
     sourcePage?: string;
   }) => {
     const lines = [
-      '👑 *REEWAJ FABRICS — B2B FABRIC ENQUIRY*',
+      '👑 *REEWAJ FABRICS - B2B FABRIC ENQUIRY*',
       '--------------------------------------',
       `*Source:* ${sourcePage || 'Official Website'}`,
     ];
@@ -169,6 +181,9 @@ export function EnquiryProvider({
         modalData,
         openEnquiryModal,
         closeEnquiryModal,
+        madeToOrderModalData,
+        openMadeToOrderModal,
+        closeMadeToOrderModal,
         submitEnquiry,
         generateWhatsAppUrl,
       }}

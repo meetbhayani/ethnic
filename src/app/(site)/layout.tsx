@@ -3,6 +3,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppSticky from '@/components/WhatsAppSticky';
 import EnquiryModal from '@/components/EnquiryModal';
+import MadeToOrderModal from '@/components/MadeToOrderModal';
 import { getCraftTechniques, getGalleryItems, getHiddenCategories, getPublishedFabrics, getSiteImages } from '@/lib/catalog';
 import { builtInTechniques, craftAnchor } from '@/lib/craftsmanship';
 import { SiteContentProvider } from '@/context/SiteContentContext';
@@ -10,7 +11,7 @@ import { SiteContentProvider } from '@/context/SiteContentContext';
 /**
  * Layout for the public website only (header, footer, WhatsApp, enquiry modal).
  * The live catalogue is loaded here on the server (cached, purged when admins save),
- * so every page renders real products immediately — no sample-data flash.
+ * so every page renders real products immediately - no sample-data flash.
  */
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [fabrics, siteImages, gallery, hiddenCategories, techniques] = await Promise.all([
@@ -32,6 +33,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       </div>
       <WhatsAppSticky />
       <EnquiryModal />
+      <MadeToOrderModal />
     </EnquiryProvider>
     </SiteContentProvider>
   );

@@ -331,7 +331,7 @@
     radial-gradient(circle at bottom left, var(--c)) bottom left / 51% 51% no-repeat,
     radial-gradient(circle at bottom right, var(--c)) bottom right / 51% 51% no-repeat;
 }
-/* Stub (mobile: below the main body) — notches on its top corners */
+/* Stub (mobile: below the main body) - notches on its top corners */
 .ticket-stub {
   -webkit-mask:
     radial-gradient(circle at top left, var(--c)) left / 51% 100% no-repeat,

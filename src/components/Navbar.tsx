@@ -70,7 +70,6 @@ export default function Navbar() {
 
   const serviceLinks = [
     { label: 'Wholesale B2B Portal', href: '/wholesale-b2b', desc: 'Direct mill pricing & tier volume rates' },
-    { label: 'Atelier Swatch Kit', href: '/wholesale-b2b#swatch-kit', desc: 'Physical cutting books dispatched across India' },
   ];
 
   const atelierLinks = [

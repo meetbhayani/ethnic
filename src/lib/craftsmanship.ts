@@ -52,7 +52,7 @@ export const DEFAULT_CRAFT_PAGE: CraftPageContent = {
   title: 'Craftsmanship &',
   titleAccent: 'Royal Embroidery',
   intro:
-    'At Reewaj Fabrics, embroidery is not a superficial surface embellishment—it is an architectural discipline. We engineer unstitched men’s ethnic textiles that retain tension, luster, and razor-sharp drape through heavy bespoke tailoring.',
+    'At Reewaj Fabrics, embroidery is not a superficial surface embellishment-it is an architectural discipline. We engineer unstitched men’s ethnic textiles that retain tension, luster, and razor-sharp drape through heavy bespoke tailoring.',
   qualityEyebrow: 'From Fabric to Dispatch',
   qualityTitle: 'How Our Fabrics Are Made',
   qualityIntro: 'Every fabric passes through six stages in our Surat workshop, from choosing the base fabric to final inspection and dispatch.',
@@ -132,7 +132,7 @@ export const CRAFT_WRITING_TIPS = [
   'Keep descriptions to 2–3 short sentences, and key points to 3–5.',
 ];
 
-/** Anchor id for a technique section, e.g. "Antique Zari & Dabka" → "antique-zari-dabka". */
+/** Anchor id for a technique section, e.g. "Antique Zari" → "antique-zari". */
 export function craftAnchor(title: string): string {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'craft';
 }

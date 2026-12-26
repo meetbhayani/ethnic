@@ -60,7 +60,7 @@ export default function AboutBrand() {
           <Reveal delay={150}>
             <p>
               Surat is the beating heart of India’s textile trade, and it is where every Reewaj Fabrics fabric is
-              designed, embroidered, finished and inspected. We focus on one thing only — embroidered fabrics for
+              designed, embroidered, finished and inspected. We focus on one thing only - embroidered fabrics for
               men’s ethnic wear.
             </p>
           </Reveal>

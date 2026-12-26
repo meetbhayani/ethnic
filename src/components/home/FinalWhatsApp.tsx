@@ -30,7 +30,7 @@ const QUANTITIES = ['Sample cut', '25 metres (MOQ)', '50 metres', '100+ metres']
 
 const HOW_IT_WORKS = [
   { icon: MousePointerClick, title: 'Choose what you need', text: 'Tell us the purpose, garment and quantity.' },
-  { icon: ClipboardList, title: 'Check your message', text: 'We write it for you — edit anything you like.' },
+  { icon: ClipboardList, title: 'Check your message', text: 'We write it for you - edit anything you like.' },
   { icon: Send, title: 'Send on WhatsApp', text: 'WhatsApp opens with the message ready. You press send.' },
 ];
 
@@ -263,7 +263,7 @@ export default function FinalWhatsApp() {
               <p className="mt-3 text-xs text-[#E9DFCF]/60 min-h-[1rem]">
                 {fabric ? (
                   <>
-                    Selected: <span className="text-[#FAF8F3] font-semibold">{fabric.name}</span> — {fabric.technique}.{' '}
+                    Selected: <span className="text-[#FAF8F3] font-semibold">{fabric.name}</span> - {fabric.technique}.{' '}
                     <button type="button" onClick={() => { setFabric(null); resetCustom(); }} className="underline hover:text-[#FAF8F3]">
                       Remove
                     </button>
@@ -284,7 +284,7 @@ export default function FinalWhatsApp() {
                   RF
                 </span>
                 <span className="flex-1 min-w-0">
-                  <span className="block text-sm font-semibold text-white truncate">Reewaj Fabrics — Sales Desk</span>
+                  <span className="block text-sm font-semibold text-white truncate">Reewaj Fabrics - Sales Desk</span>
                   <span className="block text-[13px] text-white/70">Surat, Gujarat · Business account</span>
                 </span>
                 <ShieldCheck className="w-5 h-5 text-white/80" />
@@ -293,7 +293,7 @@ export default function FinalWhatsApp() {
               {/* Chat body */}
               <div className="bg-[#ECE5DD] p-4 sm:p-5 min-h-[280px] bg-[radial-gradient(rgba(0,0,0,0.035)_1px,transparent_1px)] [background-size:14px_14px]">
                 <p className="mx-auto mb-4 w-max px-3 py-1 rounded-md bg-[#FFF5C4] text-[12px] text-[#5b5130] text-center">
-                  Preview — nothing is sent until you press Send in WhatsApp
+                  Preview - nothing is sent until you press Send in WhatsApp
                 </p>
                 <div className="ml-auto max-w-[94%] relative bg-[#DCF8C6] text-[#111B21] rounded-lg rounded-tr-none px-3.5 py-3 shadow-sm">
                   <span aria-hidden className="absolute top-0 -right-2 border-t-[10px] border-t-[#DCF8C6] border-r-[10px] border-r-transparent" />
