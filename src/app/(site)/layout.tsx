@@ -28,7 +28,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <EnquiryProvider initialFabrics={fabrics}>
       <div className="min-h-screen flex flex-col">
         <Navbar />
-        <main className="flex-grow">{children}</main>
+        <main className="flex-grow" style={{ paddingTop: 'var(--navbar-height, 132px)' }}>{children}</main>
         <Footer />
       </div>
       <WhatsAppSticky />

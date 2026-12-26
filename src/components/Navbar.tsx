@@ -30,6 +30,22 @@ export default function Navbar() {
   const headerRef = useRef<HTMLElement | null>(null);
   const [menuTop, setMenuTop] = useState(0);
 
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const updateHeight = () => {
+      document.documentElement.style.setProperty('--navbar-height', `${header.getBoundingClientRect().height}px`);
+    };
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(header);
+    window.addEventListener('resize', updateHeight);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateHeight);
+    };
+  }, []);
+
   // Position the mobile drawer exactly below the header (its height varies) and lock page scroll.
   useEffect(() => {
     if (!isOpen) return;
@@ -90,7 +106,7 @@ export default function Navbar() {
     : [];
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 w-full max-w-full overflow-x-clip bg-[#FAF8F3] transition-all duration-300">
+    <header ref={headerRef} className="fixed inset-x-0 top-0 z-40 w-full max-w-full overflow-x-clip bg-[#FAF8F3] transition-all duration-300">
       {/* Top Editorial Bar */}
       <div className="bg-[#520e1b] text-[#F1EAD8] text-[12px] tracking-[0.18em] uppercase py-2 px-4 sm:px-6 lg:px-8 border-b border-[#3D0A14]">
         <div className="max-w-[1600px] mx-auto flex items-center justify-between">
