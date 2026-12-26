@@ -17,22 +17,43 @@ export default function FabricCard({ fabric }: FabricCardProps) {
 
   // The product's real photos (Admin → Products), without repeats.
   const allImages = React.useMemo(() => productPhotos(fabric).map((p) => p.src), [fabric]);
+  type MediaItem =
+    | { kind: 'photo'; src: string; key: string }
+    | { kind: 'video'; src: string; key: string };
+  const media = React.useMemo<MediaItem[]>(() => {
+    const items: MediaItem[] = allImages.map((src, index) => ({
+      kind: 'photo',
+      src,
+      key: `photo-${src}-${index}`,
+    }));
+    if (fabric.videoUrl) {
+      const position = Math.min(
+        typeof fabric.videoPosition === 'number' && fabric.videoPosition >= 0 && fabric.videoPosition < 900
+          ? fabric.videoPosition
+          : items.length,
+        items.length
+      );
+      items.splice(position, 0, { kind: 'video', src: fabric.videoUrl, key: 'product-video' });
+    }
+    return items;
+  }, [allImages, fabric.videoUrl, fabric.videoPosition]);
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [selectedColorIndex, setSelectedColorIndex] = useState(0);
 
-  const currentImage = allImages[activeImageIndex] || fabric.mainImage;
+  const currentMedia = media[activeImageIndex] || media[0];
+  const currentImage = currentMedia?.kind === 'photo' ? currentMedia.src : fabric.mainImage;
 
   const nextImage = (e: React.MouseEvent) => {
     e.stopPropagation();
     e.preventDefault();
-    setActiveImageIndex((prev) => (prev + 1) % allImages.length);
+    setActiveImageIndex((prev) => (prev + 1) % media.length);
   };
 
   const prevImage = (e: React.MouseEvent) => {
     e.stopPropagation();
     e.preventDefault();
-    setActiveImageIndex((prev) => (prev - 1 + allImages.length) % allImages.length);
+    setActiveImageIndex((prev) => (prev - 1 + media.length) % media.length);
   };
 
   return (
@@ -61,15 +82,27 @@ export default function FabricCard({ fabric }: FabricCardProps) {
 
       {/* 2. PRODUCT IMAGES (Interactive Carousel & Thumbnail switcher) */}
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F4EFE6]">
-        <img
-          src={currentImage}
-          alt={`${fabric.name} - image ${activeImageIndex + 1}`}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-          loading="lazy"
-        />
+        {currentMedia?.kind === 'video' ? (
+          <video
+            src={currentMedia.src}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <img
+            src={currentImage}
+            alt={`${fabric.name} - image ${activeImageIndex + 1}`}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            loading="lazy"
+          />
+        )}
 
         {/* Multi-Image Navigation Arrows (if 2+ images exist) */}
-        {allImages.length > 1 && (
+        {media.length > 1 && (
           <>
             <button
               onClick={prevImage}
@@ -88,7 +121,7 @@ export default function FabricCard({ fabric }: FabricCardProps) {
 
             {/* Image Dots / Count indicator */}
             <div className="absolute top-2.5 right-2.5 bg-[#252321]/80 backdrop-blur-sm text-[#FAF8F3] px-2 py-0.5 text-[11px] font-mono rounded tracking-wider border border-[#AD8A53]/30 z-10">
-              {activeImageIndex + 1}/{allImages.length}
+              {activeImageIndex + 1}/{media.length}
             </div>
           </>
         )}
@@ -122,11 +155,11 @@ export default function FabricCard({ fabric }: FabricCardProps) {
       </div>
 
       {/* 3. MULTI-IMAGE THUMBNAIL STRIP (When multiple images uploaded) */}
-      {allImages.length > 1 && (
+      {media.length > 1 && (
         <div className="flex items-center gap-1 px-3 py-1.5 bg-[#F4EFE6]/40 border-b border-[#AD8A53]/15 overflow-x-auto">
-          {allImages.slice(0, 5).map((img, idx) => (
+          {media.slice(0, 5).map((item, idx) => (
             <button
-              key={idx}
+              key={item.key}
               onClick={() => setActiveImageIndex(idx)}
               className={`w-8 h-8 shrink-0 overflow-hidden border transition-all ${
                 activeImageIndex === idx
@@ -134,12 +167,16 @@ export default function FabricCard({ fabric }: FabricCardProps) {
                   : 'border-[#AD8A53]/30 hover:border-[#AD8A53] opacity-70 hover:opacity-100'
               }`}
             >
-              <img src={img} alt="thumbnail" className="w-full h-full object-cover" />
+              {item.kind === 'video' ? (
+                <video src={item.src} muted preload="metadata" playsInline className="w-full h-full object-cover" />
+              ) : (
+                <img src={item.src} alt="thumbnail" className="w-full h-full object-cover" />
+              )}
             </button>
           ))}
-          {allImages.length > 5 && (
+          {media.length > 5 && (
             <span className="text-[11px] text-[#AD8A53] font-mono pl-1">
-              +{allImages.length - 5}
+              +{media.length - 5}
             </span>
           )}
         </div>

@@ -26,6 +26,10 @@ export interface FabricItem {
   images?: string[];
   /** Seamless, evenly lit repeat of the fabric for garment previews (admin-generated). */
   swatchTile?: string;
+  /** Optional product demonstration video uploaded from the admin. */
+  videoUrl?: string;
+  /** Zero-based position of the video in the product media sequence. */
+  videoPosition?: number;
   availableColors: { name: string; hex: string }[];
 }
 

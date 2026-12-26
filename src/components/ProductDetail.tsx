@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   Gem,
@@ -23,11 +23,39 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
 export default function ProductDetail({ fabric, relatedFabrics }: { fabric: FabricItem; relatedFabrics: FabricItem[] }) {
   const { openEnquiryModal, generateWhatsAppUrl } = useEnquiry();
   const [orderQuantity, setOrderQuantity] = useState('25 Metres');
+  const activeVideoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoError, setVideoError] = useState(false);
 
   // Only the photos uploaded in Admin → Products, each labelled by its slot (Fabric Face, Close-up, …).
   const photos = productPhotos(fabric);
   const [activePhoto, setActivePhoto] = useState(0);
-  const current = photos[activePhoto] ?? photos[0] ?? { src: fabric.mainImage, label: 'Fabric Face', badge: 'Primary Fabric Texture' };
+
+  useEffect(() => {
+    setVideoError(false);
+  }, [activePhoto, fabric.videoUrl]);
+
+  type MediaItem =
+    | { kind: 'photo'; photo: (typeof photos)[number]; key: string }
+    | { kind: 'video'; videoUrl: string; key: string };
+  const media: MediaItem[] = photos.map((photo, index) => ({
+    kind: 'photo',
+    photo,
+    key: `photo-${photo.src}-${index}`,
+  }));
+  if (fabric.videoUrl) {
+    const savedPosition = fabric.videoPosition;
+    const position = Math.min(
+      typeof savedPosition === 'number' && savedPosition >= 0 && savedPosition < 900
+        ? savedPosition
+        : media.length,
+      media.length
+    );
+    media.splice(position, 0, { kind: 'video', videoUrl: fabric.videoUrl, key: 'product-video' });
+  }
+  const activeMedia = media[activePhoto] ?? media[0];
+  const current = activeMedia?.kind === 'photo'
+    ? activeMedia.photo
+    : { src: '', label: 'Product Video', badge: 'Product Video' };
 
   const directWhatsAppLink = generateWhatsAppUrl({
     productCode: fabric.code,
@@ -57,15 +85,35 @@ export default function ProductDetail({ fabric, relatedFabrics }: { fabric: Fabr
         <div className="lg:col-span-7 flex flex-col space-y-4">
           {/* Main Visual Frame */}
           <div className="relative aspect-[4/5] bg-[#F4EFE6] border border-[#AD8A53]/30 overflow-hidden shadow-xl">
-            <img
-              src={current.src}
-              alt={`${fabric.name} - ${current.label}`}
-              className="w-full h-full object-cover transition-all duration-700"
-            />
+            {activeMedia?.kind === 'video' ? (
+              <video
+                ref={activeVideoRef}
+                src={activeMedia.videoUrl}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                className="w-full h-full object-cover"
+                onError={() => setVideoError(true)}
+                onLoadedData={() => setVideoError(false)}
+              />
+            ) : (
+              <img
+                src={current.src}
+                alt={`${fabric.name} - ${current.label}`}
+                className="w-full h-full object-cover transition-all duration-700"
+              />
+            )}
+            {activeMedia?.kind === 'video' && videoError && (
+              <div className="absolute inset-0 flex items-center justify-center bg-stone-100 px-6 text-center text-sm text-stone-600">
+                Video unavailable. Check that the URL is public and points directly to an MP4/WebM file.
+              </div>
+            )}
 
             {/* Active Perspective Badge */}
             <div className="absolute top-4 left-4 bg-[#252321]/90 backdrop-blur-sm text-[#FAF8F3] text-[11px] uppercase tracking-widest px-3 py-1 font-mono border border-[#AD8A53]/30">
-              {current.badge}
+              {activeMedia?.kind === 'video' ? 'Product Video' : current.badge}
             </div>
 
             {fabric.readyStock && (
@@ -78,14 +126,14 @@ export default function ProductDetail({ fabric, relatedFabrics }: { fabric: Fabr
 
           {/* Perspective Selector Thumbnails */}
           {/* Hidden when the product has a single photo; columns keep thumbnails a steady size. */}
-          {photos.length > 1 && (
+          {media.length > 1 && (
             <div
               className="grid gap-2"
-              style={{ gridTemplateColumns: `repeat(${Math.min(Math.max(photos.length, 4), 5)}, minmax(0, 1fr))` }}
+              style={{ gridTemplateColumns: `repeat(${Math.min(Math.max(media.length, 4), 5)}, minmax(0, 1fr))` }}
             >
-              {photos.map((photo, i) => (
+              {media.map((item, i) => (
                 <button
-                  key={photo.src + i}
+                  key={item.key}
                   type="button"
                   onClick={() => setActivePhoto(i)}
                   aria-pressed={activePhoto === i}
@@ -96,9 +144,21 @@ export default function ProductDetail({ fabric, relatedFabrics }: { fabric: Fabr
                   }`}
                 >
                   <div className="aspect-square w-full overflow-hidden bg-gray-100 mb-1">
-                    <img src={photo.src} alt={photo.label} className="w-full h-full object-cover" />
+                    {item.kind === 'photo' ? (
+                      <img src={item.photo.src} alt={item.photo.label} className="w-full h-full object-cover" />
+                    ) : (
+                      <video
+                        src={item.videoUrl}
+                        muted
+                        preload="metadata"
+                        playsInline
+                        className="w-full h-full object-cover"
+                      />
+                    )}
                   </div>
-                  <span className="text-[11px] uppercase tracking-wider font-sans text-[#30241F]">{photo.label}</span>
+                  <span className="text-[11px] uppercase tracking-wider font-sans text-[#30241F]">
+                    {item.kind === 'photo' ? item.photo.label : 'Video'}
+                  </span>
                 </button>
               ))}
             </div>

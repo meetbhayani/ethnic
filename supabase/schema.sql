@@ -57,6 +57,8 @@ create table if not exists public.fabrics (
   styled_model_image    text not null default '',
   images                text[] not null default '{}',
   swatch_tile           text not null default '',  -- seamless garment-preview tile (see migrations/20261125_swatch_tile.sql)
+  video_url             text not null default '',
+  video_position        integer not null default 999,
   available_colors      jsonb not null default '[]'::jsonb, -- [{ "name": "...", "hex": "#..." }]
   is_published          boolean not null default true,      -- hide without deleting
   sort_order            integer not null default 0,
@@ -153,8 +155,7 @@ create trigger fabrics_set_updated_at
 -- 5. STORAGE - public bucket for fabric photos (admins upload, everyone views)
 -- -----------------------------------------------------------------------------
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('fabric-images', 'fabric-images', true, 5242880,  -- 5 MB per file
-        array['image/jpeg','image/png','image/webp'])
+values ('fabric-images', 'fabric-images', true, 104857600, null) -- 100 MB; null MIME allowlist accepts images and videos
 on conflict (id) do update
   set public = excluded.public,
       file_size_limit = excluded.file_size_limit,

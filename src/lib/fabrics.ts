@@ -124,6 +124,9 @@ export interface FabricRow {
   is_exclusive?: boolean;
   /** Added by migrations/20261125_swatch_tile.sql - may be absent on older databases. */
   swatch_tile?: string;
+  /** Optional product video URL. */
+  video_url?: string;
+  video_position?: number;
   available_colors: { name: string; hex: string }[];
   is_published: boolean;
   sort_order: number;
@@ -164,6 +167,8 @@ export function rowToFabric(r: FabricRow): AdminFabric {
     styledModelImage: r.styled_model_image || images[4] || main,
     images: images.length ? images : undefined,
     swatchTile: r.swatch_tile || '',
+    videoUrl: r.video_url || '',
+    videoPosition: r.video_position ?? 999,
     availableColors: r.available_colors || [],
     isPublished: r.is_published,
     sortOrder: r.sort_order,
@@ -199,6 +204,8 @@ export function fabricToRow(f: AdminFabric): FabricRow {
     styled_model_image: images[4] || images[0] || '',
     images,
     swatch_tile: f.swatchTile || '',
+    video_url: f.videoUrl || '',
+    video_position: f.videoPosition ?? 999,
     available_colors: f.availableColors,
     is_published: f.isPublished,
     sort_order: f.sortOrder,

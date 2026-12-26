@@ -18,7 +18,6 @@ import {
 } from '@/lib/fabrics';
 import { FABRIC_IMAGES_BUCKET } from '@/lib/supabase/client';
 import { compressImage, errorMessage, makeSwatchTile, storagePathFromUrl } from '@/lib/admin-images';
-import SwatchTilePicker, { PendingTile } from './SwatchTilePicker';
 import { FabricItem } from '@/types';
 
 const PRESET_COLORS = [
@@ -94,7 +93,13 @@ export default function FabricForm({ initial }: { initial: AdminFabric | null })
   const [form, setForm] = useState<FormState>(startState);
   const [photos, setPhotos] = useState<Photo[]>(startPhotos);
   const [removedUrls, setRemovedUrls] = useState<string[]>([]);
-  const [pendingTile, setPendingTile] = useState<PendingTile | null>(null);
+  const [videoFile, setVideoFile] = useState<File | null>(null);
+  const [videoPreview, setVideoPreview] = useState('');
+  const [videoUrl, setVideoUrl] = useState(initial?.videoUrl || '');
+  const [videoPosition, setVideoPosition] = useState(
+    typeof initial?.videoPosition === 'number' && initial.videoPosition < 900 ? initial.videoPosition : 0
+  );
+  const [removeExistingVideo, setRemoveExistingVideo] = useState(false);
   const [customName, setCustomName] = useState('');
   const [customHex, setCustomHex] = useState('#713B43');
   const [processing, setProcessing] = useState(false);
@@ -107,7 +112,9 @@ export default function FabricForm({ initial }: { initial: AdminFabric | null })
   const dirty =
     JSON.stringify(form) !== JSON.stringify(startState) ||
     photos.map((p) => p.url).join('|') !== startPhotos.map((p) => p.url).join('|') ||
-    !!pendingTile;
+    !!videoFile ||
+    videoPosition !== (typeof initial?.videoPosition === 'number' && initial.videoPosition < 900 ? initial.videoPosition : 0) ||
+    removeExistingVideo;
 
   // Warn before closing the tab with unsaved changes.
   useEffect(() => {
@@ -123,7 +130,12 @@ export default function FabricForm({ initial }: { initial: AdminFabric | null })
   // Free preview object URLs on unmount.
   const photosRef = useRef(photos);
   photosRef.current = photos;
-  useEffect(() => () => photosRef.current.forEach((p) => p.blob && URL.revokeObjectURL(p.url)), []);
+  const videoPreviewRef = useRef(videoPreview);
+  videoPreviewRef.current = videoPreview;
+  useEffect(() => () => {
+    photosRef.current.forEach((p) => p.blob && URL.revokeObjectURL(p.url));
+    if (videoPreviewRef.current) URL.revokeObjectURL(videoPreviewRef.current);
+  }, []);
 
   const leave = async () => {
     if (dirty && !(await confirm({ title: 'Discard unsaved changes?', confirmLabel: 'Discard', danger: true }))) return;
@@ -157,6 +169,7 @@ export default function FabricForm({ initial }: { initial: AdminFabric | null })
     if (p.blob) URL.revokeObjectURL(p.url);
     else setRemovedUrls((r) => [...r, p.url]);
     setPhotos((all) => all.filter((_, i) => i !== idx));
+    setVideoPosition((position) => Math.max(0, position - (idx <= position ? 1 : 0)));
   };
 
   const movePhoto = (idx: number, dir: -1 | 1) =>
@@ -167,6 +180,50 @@ export default function FabricForm({ initial }: { initial: AdminFabric | null })
       [next[idx], next[j]] = [next[j], next[idx]];
       return next;
     });
+
+  const selectVideo = (file: File | undefined) => {
+    if (!file) return;
+    const extension = file.name.split('.').pop()?.toLowerCase();
+    const allowedMime = /^video\/(mp4|webm|quicktime)$/.test(file.type);
+    const allowedExtension = ['mp4', 'webm', 'mov'].includes(extension || '');
+    if (!allowedMime && !allowedExtension) {
+      setError('Please choose an MP4, WebM or MOV video.');
+      return;
+    }
+    if (file.size > 100 * 1024 * 1024) {
+      setError('Video must be 100 MB or smaller.');
+      return;
+    }
+    if (videoPreview) URL.revokeObjectURL(videoPreview);
+    setVideoFile(file);
+    setVideoPreview(URL.createObjectURL(file));
+    setRemoveExistingVideo(false);
+  };
+
+  const removeVideo = () => {
+    if (videoPreview) URL.revokeObjectURL(videoPreview);
+    setVideoFile(null);
+    setVideoPreview('');
+    if (videoUrl) setRemoveExistingVideo(true);
+    setVideoUrl('');
+  };
+
+  const moveMedia = (key: string, direction: -1 | 1) => {
+    const videoKey = '__product_video__';
+    const hasVideo = !!(videoPreview || videoUrl);
+    if (!hasVideo && key === videoKey) return;
+    const position = Math.min(videoPosition, photos.length);
+    const sequence = photos.map((photo) => photo.key);
+    if (hasVideo) sequence.splice(position, 0, videoKey);
+    const index = sequence.indexOf(key);
+    const target = index + direction;
+    if (index < 0 || target < 0 || target >= sequence.length) return;
+    [sequence[index], sequence[target]] = [sequence[target], sequence[index]];
+
+    const photoByKey = new Map(photos.map((photo) => [photo.key, photo]));
+    setPhotos(sequence.filter((item) => item !== videoKey).map((item) => photoByKey.get(item)).filter((photo): photo is Photo => !!photo));
+    setVideoPosition(sequence.indexOf(videoKey));
+  };
 
   const toggleColor = (c: { name: string; hex: string }) =>
     set('colors', form.colors.some((x) => x.name === c.name) ? form.colors.filter((x) => x.name !== c.name) : [...form.colors, c]);
@@ -199,10 +256,35 @@ export default function FabricForm({ initial }: { initial: AdminFabric | null })
         urls.push(supabase.storage.from(FABRIC_IMAGES_BUCKET).getPublicUrl(path).data.publicUrl);
       }
 
-      // Garment-preview tile: the admin's pick, or an automatic one from the cover photo.
+      let savedVideoUrl = removeExistingVideo ? '' : videoUrl || initial?.videoUrl || '';
+      if (videoFile) {
+        const extension = videoFile.name.split('.').pop()?.toLowerCase() || 'mp4';
+        const contentType =
+          extension === 'webm'
+            ? 'video/webm'
+            : extension === 'mov'
+              ? 'video/quicktime'
+              : 'video/mp4';
+        const videoPath = `${id}/video-${Date.now()}.${extension}`;
+        const { error: videoErr } = await supabase.storage
+          .from(FABRIC_IMAGES_BUCKET)
+          .upload(videoPath, videoFile, { contentType, cacheControl: '31536000' });
+        if (videoErr) {
+          if (/mime type|not supported/i.test(videoErr.message || '')) {
+            throw new Error(
+              'Video upload is blocked by the Supabase Storage MIME allowlist. Run the product-video migration or set fabric-images MIME types to allow all, or use “Or public video URL” below.'
+            );
+          }
+          throw videoErr;
+        }
+        uploaded.push(videoPath);
+        savedVideoUrl = supabase.storage.from(FABRIC_IMAGES_BUCKET).getPublicUrl(videoPath).data.publicUrl;
+      }
+
+      // Garment-preview tile: automatically create one from the cover photo.
       let swatchTile = initial?.swatchTile || '';
-      let tileBlob: Blob | null = pendingTile?.blob ?? null;
-      if (!tileBlob && !swatchTile) {
+      let tileBlob: Blob | null = null;
+      if (!swatchTile) {
         try {
           tileBlob = await makeSwatchTile(photos[0].url);
         } catch {
@@ -246,6 +328,8 @@ export default function FabricForm({ initial }: { initial: AdminFabric | null })
         styledModelImage: '',
         images: urls,
         swatchTile,
+        videoUrl: savedVideoUrl,
+        videoPosition: savedVideoUrl ? Math.min(videoPosition, photos.length) : 999,
         availableColors: form.colors,
         isPublished: form.isPublished,
         sortOrder: Number(form.sortOrder) || 0,
@@ -258,10 +342,12 @@ export default function FabricForm({ initial }: { initial: AdminFabric | null })
           : supabase.from('fabrics').insert(r).select('id,is_exclusive');
       let { data: saved, error: dbErr } = await write(row);
       let tileColumnMissing = false;
+      let videoColumnMissing = false;
       // Database without the swatch_tile column yet (migration not run): save everything else.
-      if (dbErr && /swatch_tile/.test(dbErr.message || '')) {
-        tileColumnMissing = true;
-        const { swatch_tile: _omit, ...rest } = row;
+      if (dbErr && /(swatch_tile|video_url|video_position)/.test(dbErr.message || '')) {
+        tileColumnMissing = /swatch_tile/.test(dbErr.message || '');
+        videoColumnMissing = /video_url/.test(dbErr.message || '');
+        const { swatch_tile: _omitTile, video_url: _omitVideo, video_position: _omitVideoPosition, ...rest } = row;
         ({ data: saved, error: dbErr } = await write(rest));
       }
       if (dbErr) {
@@ -283,7 +369,12 @@ export default function FabricForm({ initial }: { initial: AdminFabric | null })
 
       // If the tile could not be stored, remove its upload instead of the old tile.
       const orphanTile = tileColumnMissing && tileBlob ? [swatchTile] : [];
-      const stale = [...removedUrls, ...(tileColumnMissing ? [] : replacedTile), ...orphanTile].map(storagePathFromUrl).filter((p): p is string => !!p);
+      const orphanVideo = videoColumnMissing && videoFile ? [savedVideoUrl] : [];
+      const replacedVideo = videoFile && initial?.videoUrl ? [initial.videoUrl] : [];
+      const removedVideoUrl = removeExistingVideo && initial?.videoUrl ? [initial.videoUrl] : [];
+      const stale = [...removedUrls, ...(tileColumnMissing ? [] : replacedTile), ...orphanTile, ...orphanVideo, ...(videoColumnMissing ? [] : replacedVideo), ...(videoColumnMissing ? [] : removedVideoUrl)]
+        .map(storagePathFromUrl)
+        .filter((p): p is string => !!p);
       if (stale.length) await supabase.storage.from(FABRIC_IMAGES_BUCKET).remove(stale);
 
       await revalidateSite();
@@ -293,6 +384,9 @@ export default function FabricForm({ initial }: { initial: AdminFabric | null })
           'error',
           'Garment preview tile not saved: run supabase/migrations/20261125_swatch_tile.sql in the Supabase SQL Editor once.'
         );
+      }
+      if (videoColumnMissing) {
+        toast('error', 'Product video not saved: run supabase/migrations/20261226_product_video.sql in the Supabase SQL Editor once.');
       }
       router.push('/admin/products');
       router.refresh();
@@ -469,12 +563,88 @@ export default function FabricForm({ initial }: { initial: AdminFabric | null })
             </div>
           </Card>
 
-          <SwatchTilePicker
-            photos={photos}
-            currentTile={initial?.swatchTile}
-            pending={pendingTile}
-            onChange={setPendingTile}
-          />
+          <Card>
+            <CardHeader title="Product video" description="Optional MP4, WebM or MOV video shown on the product page." />
+            <div className="p-5">
+              {(videoPreview || videoUrl) && (
+                <div className="mb-4 max-w-sm overflow-hidden rounded-lg border border-stone-200 bg-stone-100">
+                  <video src={videoPreview || videoUrl} controls className="max-h-64 w-full" />
+                </div>
+              )}
+              <div className="flex flex-wrap items-center gap-2">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-700 hover:border-[#AD8A53]">
+                  <ImagePlus className="h-4 w-4" />
+                  {videoPreview || videoUrl ? 'Replace video' : 'Add video'}
+                  <input
+                    type="file"
+                    accept="video/mp4,video/webm,video/quicktime"
+                    className="hidden"
+                    onChange={(e) => {
+                      selectVideo(e.target.files?.[0]);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {(videoPreview || videoUrl) && (
+                  <Button type="button" onClick={removeVideo}>
+                    <Trash2 className="h-4 w-4" /> Remove video
+                  </Button>
+                )}
+              </div>
+              <div className="mt-4">
+                <label className="mb-1 block text-xs font-medium text-stone-600">Or public video URL</label>
+                <input
+                  type="url"
+                  value={videoPreview ? '' : videoUrl}
+                  onChange={(e) => {
+                    if (videoPreview) URL.revokeObjectURL(videoPreview);
+                    setVideoFile(null);
+                    setVideoPreview('');
+                    setVideoUrl(e.target.value);
+                    setRemoveExistingVideo(false);
+                  }}
+                  placeholder="https://.../product-video.mp4"
+                  className={inputCls}
+                />
+              </div>
+              {(videoPreview || videoUrl) && (
+                <div className="mt-4">
+                  <p className="mb-2 text-xs font-medium text-stone-600">Media sequence</p>
+                  <div className="flex flex-wrap gap-2">
+                    {(() => {
+                      const videoKey = '__product_video__';
+                      const sequence = photos.map((photo) => photo.key);
+                      sequence.splice(Math.min(videoPosition, photos.length), 0, videoKey);
+                      return sequence.map((key, index) => {
+                        const photo = photos.find((item) => item.key === key);
+                        const isVideo = key === videoKey;
+                        return (
+                          <div key={key} className="overflow-hidden rounded-md border border-stone-200 bg-white">
+                            <div className="h-16 w-16 bg-stone-100">
+                              {isVideo ? (
+                                <video src={videoPreview || videoUrl} muted preload="metadata" className="h-full w-full object-cover" />
+                              ) : (
+                                <img src={photo?.url} alt="" className="h-full w-full object-cover" />
+                              )}
+                            </div>
+                            <div className="flex justify-center gap-0.5 p-1">
+                              <IconBtn label="Move media left" onClick={() => moveMedia(key, -1)} disabled={index === 0}>
+                                <ChevronLeft className="h-3.5 w-3.5" />
+                              </IconBtn>
+                              <IconBtn label="Move media right" onClick={() => moveMedia(key, 1)} disabled={index === sequence.length - 1}>
+                                <ChevronRight className="h-3.5 w-3.5" />
+                              </IconBtn>
+                            </div>
+                          </div>
+                        );
+                      });
+                    })()}
+                  </div>
+                </div>
+              )}
+              <p className="mt-2 text-xs text-stone-500">Maximum 100 MB. A short portrait or landscape product video works best.</p>
+            </div>
+          </Card>
 
           <Card>
             <CardHeader title="Colours" description="Shades this design is available in." />
