@@ -6,7 +6,8 @@ import { useAdmin } from '@/components/admin/AdminProvider';
 import { Button, Card, CardHeader, PageHeader } from '@/components/admin/ui';
 import MigrationNotice from '@/components/admin/MigrationNotice';
 import { SITE_IMAGE_SLOTS, SiteImageSlot } from '@/lib/site-images';
-import { errorMessage, isMissingTable, removeSiteImage, uploadSiteImage } from '@/lib/admin-images';
+import { errorMessage, isMissingTable, removeSiteImage, uploadSiteImage, uploadSiteVideo } from '@/lib/admin-images';
+import HeroGarmentsManager from '@/components/admin/HeroGarmentsManager';
 
 const MIGRATION = 'supabase/migrations/20261125_site_images_gallery.sql';
 
@@ -36,7 +37,9 @@ export default function SiteImagesPage() {
   const replace = async (slot: SiteImageSlot, file: File) => {
     setBusyKey(slot.key);
     try {
-      const url = await uploadSiteImage(supabase, file, `site/${slot.key}`);
+      const url = slot.media === 'video'
+        ? await uploadSiteVideo(supabase, file, `site/${slot.key}`)
+        : await uploadSiteImage(supabase, file, `site/${slot.key}`);
       const { error } = await supabase.from('site_images').upsert({ key: slot.key, url, updated_at: new Date().toISOString() });
       if (error) {
         await removeSiteImage(supabase, url);
@@ -81,6 +84,7 @@ export default function SiteImagesPage() {
       {missing && <MigrationNotice file={MIGRATION} />}
 
       <div className="space-y-6">
+        <HeroGarmentsManager />
         {groups.map((group) => (
           <Card key={group}>
             <CardHeader title={group} />
@@ -124,7 +128,13 @@ function SlotCard({
   return (
     <div className="flex flex-col overflow-hidden rounded-lg border border-stone-200">
       <div className="relative aspect-[4/3] bg-stone-100">
-        <img src={url || slot.defaultSrc} alt={slot.label} className="h-full w-full object-cover" />
+        {slot.media === 'video' ? (
+          url ? <video src={url} muted loop autoPlay className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-xs text-stone-400">No video configured</div>
+        ) : url || slot.defaultSrc ? (
+          <img src={url || slot.defaultSrc} alt={slot.label} className="h-full w-full object-cover" />
+        ) : (
+          <div className="flex h-full items-center justify-center text-xs text-stone-400">Uses section default</div>
+        )}
         <span
           className={`absolute left-2 top-2 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
             isCustom ? 'bg-emerald-600 text-white' : 'bg-stone-800/80 text-white'
@@ -151,7 +161,7 @@ function SlotCard({
         <input
           ref={fileRef}
           type="file"
-          accept="image/jpeg,image/png,image/webp"
+          accept={slot.media === 'video' ? 'video/mp4,video/webm' : 'image/jpeg,image/png,image/webp'}
           className="hidden"
           onChange={(e) => {
             const f = e.target.files?.[0];

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useHomeFabrics } from './useHomeFabrics';
 import { useCategoryShown } from '@/context/SiteContentContext';
+import { useSiteImageResolver } from '@/context/SiteContentContext';
 import { Eyebrow, Reveal, SplitWords, Tilt } from './motion';
 
 const COLLECTIONS = [
@@ -45,6 +46,7 @@ export default function Collections() {
   // Categories switched off in Admin → Products are left out.
   const { pick } = useHomeFabrics();
   const isCategoryShown = useCategoryShown();
+  const siteImage = useSiteImageResolver();
   const items = COLLECTIONS.filter((c) => isCategoryShown(c.category)).map((c, i) => ({ ...c, fabric: pick(c.fallbackId, (f) => f.category === c.category, i) }));
   const rail = useRef<HTMLDivElement | null>(null);
   const [progress, setProgress] = useState(0);
@@ -160,7 +162,7 @@ export default function Collections() {
                   className="group block relative aspect-[3/4] rounded-t-[999px] rounded-b-2xl border border-[#AD8A53]/40 shadow-lg overflow-hidden bg-[#30241F] fabric-sheen"
                 >
                   <img
-                    src={c.fabric.src}
+                    src={siteImage(`home.collections.${c.category}`) || c.fabric.src}
                     alt={`${c.title} - ${c.fabric.technique}`}
                     draggable={false}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110 group-hover:rotate-1"

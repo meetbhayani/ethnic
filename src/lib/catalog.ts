@@ -88,6 +88,31 @@ export async function getSiteImages(): Promise<Record<string, string>> {
   return Object.fromEntries(data.filter((r) => r.url).map((r) => [r.key as string, r.url as string]));
 }
 
+export async function getHeroGarments() {
+  const db = publicClient();
+  if (!db) return null;
+  const { data, error } = await db
+    .from('hero_garments')
+    .select('id,label,short_label,image_url,href,fabric_note,rest_x,rest_z,rest_scale,world_height,sort_order,is_published')
+    .eq('is_published', true)
+    .order('sort_order', { ascending: true });
+  if (error || !data?.length) return null;
+  return data.map((r: Record<string, unknown>) => ({
+    id: String(r.id),
+    label: String(r.label || ''),
+    shortLabel: String(r.short_label || r.label || ''),
+    src: String(r.image_url || ''),
+    href: String(r.href || '/collections'),
+    fabricNote: String(r.fabric_note || ''),
+    restX: Number(r.rest_x ?? 0),
+    restZ: Number(r.rest_z ?? -0.08),
+    restScale: Number(r.rest_scale ?? 0.86),
+    worldHeight: Number(r.world_height ?? 2.75),
+    sortOrder: Number(r.sort_order ?? 0),
+    isPublished: r.is_published !== false,
+  }));
+}
+
 /** Published gallery items in display order; null when none are published yet. */
 export async function getGalleryItems(): Promise<GalleryItem[] | null> {
   const db = publicClient();

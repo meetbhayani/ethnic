@@ -177,6 +177,29 @@ export async function uploadSiteImage(supabase: StorageClient, file: File, folde
   return supabase.storage.from(FABRIC_IMAGES_BUCKET).getPublicUrl(path).data.publicUrl;
 }
 
+/** Uploads a replacement fixed-site video (MP4 or WEBM) without image compression. */
+export async function uploadSiteVideo(supabase: StorageClient, file: File, folder: string): Promise<string> {
+  if (!/^video\/(mp4|webm)$/.test(file.type)) throw new Error('Please choose an MP4 or WEBM video.');
+  const ext = file.type === 'video/webm' ? 'webm' : 'mp4';
+  const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const { error } = await supabase.storage
+    .from(FABRIC_IMAGES_BUCKET)
+    .upload(path, file, { contentType: file.type, cacheControl: '31536000' });
+  if (error) throw error;
+  return supabase.storage.from(FABRIC_IMAGES_BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+/** Uploads a PNG rack garment unchanged (preserves transparency). */
+export async function uploadHeroGarmentPng(supabase: StorageClient, file: File, folder: string): Promise<string> {
+  if (file.type !== 'image/png') throw new Error('Please choose a PNG garment image.');
+  const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.png`;
+  const { error } = await supabase.storage
+    .from(FABRIC_IMAGES_BUCKET)
+    .upload(path, file, { contentType: 'image/png', cacheControl: '31536000' });
+  if (error) throw error;
+  return supabase.storage.from(FABRIC_IMAGES_BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
 /** Deletes an uploaded website image (ignores URLs outside our bucket, e.g. defaults). */
 export async function removeSiteImage(supabase: StorageClient, url: string | null | undefined) {
   const path = url ? storagePathFromUrl(url) : null;

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Eye } from 'lucide-react';
 import { useEnquiry } from '@/context/EnquiryContext';
@@ -15,10 +15,26 @@ export default function FeaturedDesigns() {
   // The section is hidden when none are featured.
   const featured = useMemo(() => fabrics.filter((f) => f.featured), [fabrics]);
   const [activeId, setActiveId] = useState<string | null>(null);
-
-  if (featured.length === 0) return null;
   const active = featured.find((f) => f.id === activeId) ?? featured[0];
-  const gallery = productPhotos(active).slice(0, 3).map((p) => p.src);
+  const photos = active ? productPhotos(active) : [];
+  const media: (
+    | { kind: 'photo'; photo: (typeof photos)[number]; key: string }
+    | { kind: 'video'; videoUrl: string; key: string }
+  )[] = photos.map((photo, index) => ({ kind: 'photo', photo, key: `photo-${photo.src}-${index}` }));
+  if (active?.videoUrl) {
+    const position = Math.min(
+      typeof active.videoPosition === 'number' && active.videoPosition >= 0 && active.videoPosition < 900
+        ? active.videoPosition
+        : media.length,
+      media.length
+    );
+    media.splice(position, 0, { kind: 'video', videoUrl: active.videoUrl, key: 'product-video' });
+  }
+  const [activeMediaIndex, setActiveMediaIndex] = useState(0);
+  useEffect(() => setActiveMediaIndex(0), [active?.id]);
+  const activeMedia = media[activeMediaIndex] ?? media[0];
+
+  if (!active) return null;
 
   return (
     <section className="relative bg-[#FAF6EE] py-20 sm:py-28">
@@ -45,35 +61,53 @@ export default function FeaturedDesigns() {
           {/* Stage */}
           <Reveal variant="scale" className="lg:col-span-7 lg:sticky lg:top-28">
             <div className="relative">
-              <div key={active.id} className="animate-fade-up-in">
-                <FabricLoupe
-                  src={active.mainImage}
-                  alt={active.name}
-                  className="aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/3] rounded-t-[180px] rounded-b-3xl border border-[#AD8A53]/35 shadow-2xl bg-[#F3ECE1]"
-                  imgClassName="transition-transform duration-[2000ms]"
-                >
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1C1714]/85 via-transparent to-transparent" />
-                  <div className="pointer-events-none absolute left-5 right-5 bottom-5 text-[#FAF8F3]">
-                    <span className="font-mono text-[12px] tracking-widest text-[#C8A974] bg-[#1C1714]/70 px-2 py-1 border border-[#C8A974]/40">
-                      {active.code}
-                    </span>
-                    <h3 className="mt-3 font-editorial text-2xl sm:text-3xl">{active.name}</h3>
-                    <p className="text-xs text-[#E9DFCF]/80 mt-1">
-                      {active.baseFabric} · {active.embroideryTypeLabel}
-                    </p>
-                  </div>
-                </FabricLoupe>
+              <div key={`${active.id}-${activeMedia?.key}`} className="animate-fade-up-in">
+                {activeMedia?.kind === 'video' ? (
+                  <video
+                    src={activeMedia.videoUrl}
+                    muted
+                    loop
+                    autoPlay
+                    playsInline
+                    className="aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/3] w-full rounded-t-[180px] rounded-b-3xl border border-[#AD8A53]/35 bg-[#30241F] object-cover shadow-2xl"
+                  />
+                ) : (
+                  <FabricLoupe
+                    src={activeMedia?.kind === 'photo' ? activeMedia.photo.src : active.mainImage}
+                    alt={active.name}
+                    className="aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/3] rounded-t-[180px] rounded-b-3xl border border-[#AD8A53]/35 shadow-2xl bg-[#F3ECE1]"
+                    imgClassName="transition-transform duration-[2000ms]"
+                  >
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1C1714]/85 via-transparent to-transparent" />
+                    <div className="pointer-events-none absolute left-5 right-5 bottom-5 text-[#FAF8F3]">
+                      <span className="font-mono text-[12px] tracking-widest text-[#C8A974] bg-[#1C1714]/70 px-2 py-1 border border-[#C8A974]/40">
+                        {active.code}
+                      </span>
+                      <h3 className="mt-3 font-editorial text-2xl sm:text-3xl">{active.name}</h3>
+                      <p className="text-xs text-[#E9DFCF]/80 mt-1">
+                        {active.baseFabric} · {active.embroideryTypeLabel}
+                      </p>
+                    </div>
+                  </FabricLoupe>
+                )}
               </div>
-              {gallery.length > 1 && (
+              {media.length > 1 && (
                 <div className="hidden sm:flex absolute -right-3 top-6 flex-col gap-2 z-30">
-                  {gallery.slice(1).map((src, i) => (
-                    <div
-                      key={src + i}
+                  {media.map((item, i) => (
+                    <button
+                      type="button"
+                      key={item.key}
+                      onClick={() => setActiveMediaIndex(i)}
+                      aria-label={item.kind === 'photo' ? item.photo.label : 'Product video'}
                       className="w-20 h-20 rounded-2xl border-2 border-[#FAF6EE] shadow-xl overflow-hidden animate-fade-up-in"
                       style={{ animationDelay: `${200 + i * 120}ms` }}
                     >
-                      <img src={src} alt="" className="w-full h-full object-cover" />
-                    </div>
+                      {item.kind === 'video' ? (
+                        <video src={item.videoUrl} muted loop autoPlay playsInline preload="metadata" className="w-full h-full object-cover" />
+                      ) : (
+                        <img src={item.photo.src} alt="" className="w-full h-full object-cover" />
+                      )}
+                    </button>
                   ))}
                 </div>
               )}

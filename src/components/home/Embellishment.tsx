@@ -6,6 +6,7 @@ import { ArrowRight, Cpu, PenTool, Scissors, ShieldCheck, Layers } from 'lucide-
 import { useHomeFabrics } from './useHomeFabrics';
 import type { FabricItem } from '@/types';
 import { Eyebrow, Reveal, SplitWords, useScrollProgress } from './motion';
+import { useSiteImage } from '@/context/SiteContentContext';
 
 const TECHNIQUES = [
   {
@@ -91,6 +92,7 @@ export default function Embellishment() {
     fabric: pick(tech.fallbackId, (f) => !!f.embroideryType && tech.types.includes(f.embroideryType), i),
   }));
   const [tab, setTab] = useState(0);
+  const embellishmentImage = useSiteImage(`home.embellishment.${TECHNIQUES[tab]?.id || 'bead'}`);
   const t = techniques[tab];
 
   const lineRef = React.useRef<HTMLDivElement | null>(null);
@@ -149,7 +151,7 @@ export default function Embellishment() {
                 <div className="relative w-full h-full rounded-full overflow-hidden bg-[#30241F] ring-4 ring-[#FAF6EE]/60">
                   <img
                     key={t.id}
-                    src={t.fabric.src}
+                    src={embellishmentImage || t.fabric.src}
                     alt={`${t.title} embroidery close-up`}
                     className="absolute inset-0 w-full h-full object-cover animate-hoop-in"
                   />

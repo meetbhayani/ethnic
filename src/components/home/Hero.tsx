@@ -1,74 +1,39 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useEnquiry } from '@/context/EnquiryContext';
 import { Reveal, SplitWords } from './motion';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import Hero3DRack, { GarmentId, HeroGarmentConfig } from './Hero3DRack';
+import { useSiteImage } from '@/context/SiteContentContext';
+import { useHeroGarments } from '@/context/SiteContentContext';
+import { DEFAULT_HERO_GARMENTS } from '@/lib/hero-garments';
 
 interface GarmentItem extends HeroGarmentConfig {
   shortLabel: string;
 }
 
-const GARMENTS: GarmentItem[] = [
-  {
-    id: 'indo-western',
-    num: '01',
-    label: 'Indo-Western',
-    shortLabel: 'Indo-\nWestern',
-    fabricNote: 'Jet Black Velvet · Hand-Set Crystal & Cutdana',
-    href: '/collections?category=indo-western',
-    src: '/images/hero-indowestern.png',
-    restX: -1.24,
-    restZ: -0.05,
-    restScale: 0.84,
-    worldHeight: 2.72,
-  },
-  {
-    id: 'kurta',
-    num: '02',
-    label: 'Embroidered Kurta',
-    shortLabel: 'Embroidered\nKurta',
-    fabricNote: 'Charcoal Silk-Chanderi · Silver & Gunmetal Zari',
-    href: '/collections?category=kurta',
-    src: '/images/hero-kurta.png',
-    restX: -0.41,
-    restZ: -0.07,
-    restScale: 0.85,
-    worldHeight: 2.75,
-  },
-  {
-    id: 'sherwani',
-    num: '03',
-    label: 'Royal Sherwani',
-    shortLabel: 'Royal\nSherwani',
-    fabricNote: 'Ivory Raw Silk · Antique Gold Hand-Embellishment',
-    href: '/collections?category=sherwani',
-    src: '/images/hero-sherwani.png',
-    restX: 0.42,
-    restZ: -0.09,
-    restScale: 0.9,
-    worldHeight: 2.9,
-  },
-  {
-    id: 'indo-western-classic',
-    num: '04',
-    label: 'Classic Indo-Western',
-    shortLabel: 'Classic\nIndo-Western',
-    fabricNote: 'Matte Jet Black · Silver Micro-Bead & Cutdana',
-    href: '/collections?category=indo-western',
-    src: '/images/hero-indowestern-classic.png',
-    restX: 1.25,
-    restZ: -0.11,
-    restScale: 0.84,
-    worldHeight: 2.68,
-  },
-];
-
 export default function Hero() {
   const { generateWhatsAppUrl } = useEnquiry();
+  const backgroundImage = useSiteImage('home.hero.background');
+  const backgroundVideo = useSiteImage('home.hero.video');
+  const configuredGarments = useHeroGarments();
+  const garments: GarmentItem[] = useMemo(() => {
+    const sourceGarments = configuredGarments.length ? configuredGarments : DEFAULT_HERO_GARMENTS;
+    const rackSpan = sourceGarments.length === 1 ? 0 : 3.1;
+    return sourceGarments.map((g, i) => {
+      const restX = sourceGarments.length === 1
+        ? 0
+        : -rackSpan / 2 + (rackSpan * i) / (sourceGarments.length - 1);
+      return {
+        ...g,
+        num: String(i + 1).padStart(2, '0'),
+        restX,
+      };
+    });
+  }, [configuredGarments]);
   const heroRef = useRef<HTMLElement | null>(null);
 
   const [hoveredId, setHoveredId] = useState<GarmentId | null>(null);
@@ -123,7 +88,7 @@ export default function Hero() {
     setPinnedId((prev) => (prev === id ? null : id));
   }, []);
 
-  const activeGarment = GARMENTS.find((g) => g.id === activeId) ?? null;
+  const activeGarment = garments.find((g) => g.id === activeId) ?? null;
 
   return (
     <section
@@ -142,11 +107,23 @@ export default function Hero() {
           transform: 'translate3d(calc(var(--hx) * -14px), calc(var(--hy) * -9px), 0px) scale(1.05)',
         }}
       >
-        <img
-          src="/images/hero-atelier-bg.jpg"
-          alt=""
-          className="absolute inset-y-0 right-0 w-full lg:w-[68%] h-full object-cover object-center opacity-95"
-        />
+        {backgroundVideo ? (
+          <video
+            src={backgroundVideo}
+            muted
+            loop
+            autoPlay
+            playsInline
+            aria-hidden="true"
+            className="absolute inset-y-0 right-0 w-full lg:w-[68%] h-full object-cover object-center opacity-95"
+          />
+        ) : (
+          <img
+            src={backgroundImage}
+            alt=""
+            className="absolute inset-y-0 right-0 w-full lg:w-[68%] h-full object-cover object-center opacity-95"
+          />
+        )}
         {/* Soft editorial gradient blending the left ivory canvas into the atelier room */}
         <div
           className="absolute inset-0"
@@ -217,7 +194,7 @@ export default function Hero() {
           {/* Bottom 01 | 02 | 03 | 04 Interactive Garment Selector Pill */}
           <Reveal delay={460} className="mt-9 lg:mt-11">
             <div className="inline-grid grid-cols-2 gap-1.5 sm:gap-2 p-2 rounded-2xl bg-[#FAF8F3]/90 backdrop-blur-md border border-[#AD8A53]/25 shadow-[0_18px_40px_-18px_rgba(48,36,31,0.18)]">
-              {GARMENTS.map((item) => {
+              {garments.map((item) => {
                 const isSelected = activeId === item.id;
                 return (
                   <button
@@ -268,7 +245,7 @@ export default function Hero() {
         {/* RIGHT COLUMN: Real 3D WebGL Brass Rack & Sculpted Cloth Garments */}
         <div className="lg:col-span-7 xl:col-span-7 relative h-[460px] sm:h-[540px] lg:h-[620px] xl:h-[660px] flex items-center justify-center">
           <Hero3DRack
-            garments={GARMENTS}
+            garments={garments}
             activeId={activeId}
             onHoverChange={setHoveredId}
             onSelectToggle={handleSelectToggle}

@@ -6,6 +6,7 @@ import { GALLERY_DATA } from '@/data/gallery';
 import { slotByKey } from '@/lib/site-images';
 import { sectionOf } from '@/lib/gallery-sections';
 import type { CraftLink } from '@/lib/craftsmanship';
+import type { HeroGarment } from '@/lib/hero-garments';
 
 interface SiteContent {
   siteImages: Record<string, string>;
@@ -14,9 +15,10 @@ interface SiteContent {
   hiddenCategories: string[];
   /** Footer links to the Craftsmanship technique sections. */
   craftLinks: CraftLink[];
+  heroGarments: HeroGarment[];
 }
 
-const SiteContentContext = createContext<SiteContent>({ siteImages: {}, gallery: null, hiddenCategories: [], craftLinks: [] });
+const SiteContentContext = createContext<SiteContent>({ siteImages: {}, gallery: null, hiddenCategories: [], craftLinks: [], heroGarments: [] });
 
 /** Admin-managed images, loaded on the server in the site layout. */
 export function SiteContentProvider({ value, children }: { value: SiteContent; children: React.ReactNode }) {
@@ -47,6 +49,10 @@ export function useCategoryShown(): (category: string) => boolean {
 /** Technique sections on the Craftsmanship page, for footer links. */
 export function useCraftLinks(): CraftLink[] {
   return useContext(SiteContentContext).craftLinks;
+}
+
+export function useHeroGarments(): HeroGarment[] {
+  return useContext(SiteContentContext).heroGarments;
 }
 
 /** Lookup function for pages that need several spots, e.g. inside a list. */

@@ -6,6 +6,7 @@ import { ArrowUpRight, Building2, Gem, PencilRuler, Store } from 'lucide-react';
 import { useEnquiry } from '@/context/EnquiryContext';
 import { useHomeFabrics } from './useHomeFabrics';
 import { Eyebrow, Reveal, SplitWords } from './motion';
+import { useSiteImageResolver } from '@/context/SiteContentContext';
 
 const PARTNERS = [
   {
@@ -40,6 +41,7 @@ const PARTNERS = [
 
 export default function Partnerships() {
   const { pick } = useHomeFabrics();
+  const siteImage = useSiteImageResolver();
   const partners = PARTNERS.map((p, i) => ({ ...p, fabric: pick(p.fallbackId, undefined, i) }));
   const { generateWhatsAppUrl } = useEnquiry();
 
@@ -89,7 +91,7 @@ export default function Partnerships() {
                 {/* Fabric strip that expands on hover */}
                 <div className="relative h-28 group-hover:h-40 transition-[height] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden">
                   <img
-                    src={p.fabric.src}
+                    src={siteImage(`home.partnerships.${p.who.toLowerCase()}`) || p.fabric.src}
                     alt=""
                     className="w-full h-full object-cover transition-transform duration-[1400ms] group-hover:scale-110"
                   />

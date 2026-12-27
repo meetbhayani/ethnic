@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
-export type GarmentId = 'kurta' | 'sherwani' | 'indo-western' | 'indo-western-classic';
+export type GarmentId = string;
 
 const RESTING_GARMENT_ROTATION_Y = -0.55;
 
